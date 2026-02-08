@@ -1,0 +1,44 @@
+## Interface: 120000
+## Author: FunDeliveryGames
+## Version: v0.1
+
+## IconTexture: interface/icons/inv_hammer_unique_sulfuras
+## Title: Legendary Armory
+## Notes: A new home for the Legendary items in World of Warcraft!
+
+## AddonCompartmentFuncOnEnter: LegendaryArmory_CompartmentOnEnter
+## AddonCompartmentFuncOnLeave: LegendaryArmory_CompartmentOnLeave
+## AddonCompartmentFunc: LegendaryArmory_CompartmentOnClick
+
+## LoadSavedVariablesFirst: 1
+## SavedVariables: LegendaryArmoryAccountData
+## SavedVariablesPerCharacter: LegendaryArmoryCharacterData
+
+## OptionalDeps: TomTom, MapPinEnhanced
+
+## X-Category: Quests
+### X-Curse-Project-ID: 1218457
+### X-WoWI-ID: 26915
+### X-Wago-ID: ZKxq4kGk
+## X-Website: https://github.com/FunDeliveryGames/wow-legendary-armory
+
+# Core
+Source\Core\Include.xml
+
+# Localization
+Locale\Lockit.xml
+
+# Data
+Data\Include.xml
+
+# Utility
+Source\Utility\Include.xml
+
+# Settings
+Source\Settings\Include.xml
+
+# Modules
+Source\Modules\CollectionsExtension\Include.xml
+
+# Addon init. Should be the last one here.
+Source\Bootstrap.lua

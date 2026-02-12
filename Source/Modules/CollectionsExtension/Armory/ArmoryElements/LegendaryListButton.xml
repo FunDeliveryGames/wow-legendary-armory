@@ -1,0 +1,91 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://www.blizzard.com/wow/ui/ https://raw.githubusercontent.com/Gethe/wow-ui-source/live/Interface/AddOns/Blizzard_SharedXML/UI.xsd">
+	<Button name="LegendaryArmory_LegendaryListButtonTemplate"
+		mixin="LegendaryArmory_LegendaryListButtonMixin"
+		motionScriptsWhileDisabled="true" virtual="true">
+		<Size x="260" y="46" />
+		<Layers>
+			<Layer level="BACKGROUND">
+				<Texture atlas="PetList-ButtonBackground" parentKey="Background" />
+			</Layer>
+			<Layer level="BORDER">
+				<Texture parentKey="Icon">
+					<Size x="38" y="38" />
+					<Anchors>
+						<Anchor point="LEFT" x="4" y="0" />
+					</Anchors>
+				</Texture>
+			</Layer>
+			<Layer level="ARTWORK" textureSubLevel="-1">
+				<Texture parentKey="IconBorder" file="Interface\Common\WhiteIconFrame">
+					<Anchors>
+						<Anchor point="TOPLEFT" relativePoint="TOPLEFT" relativeKey="$parent.Icon" />
+						<Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT"
+							relativeKey="$parent.Icon" />
+					</Anchors>
+				</Texture>
+			</Layer>
+			<Layer level="OVERLAY">
+				<FontString parentKey="Name" inherits="GameFontNormal" justifyH="LEFT" maxLines="2">
+					<Size x="147" y="0" />
+					<Anchors>
+						<Anchor point="LEFT" relativePoint="RIGHT" relativeKey="$parent.Icon" x="10"
+							y="1" />
+					</Anchors>
+				</FontString>
+			</Layer>
+			<Layer level="OVERLAY" textureSubLevel="1">
+				<Texture parentKey="SelectedTexture" atlas="PetList-ButtonSelect" hidden="true" />
+			</Layer>
+		</Layers>
+		<Frames>
+			<!-- Not needed in theory -->
+			<!-- <Button parentKey="DragButton" motionScriptsWhileDisabled="true">
+				<Size x="40" y="40" />
+				<Anchors>
+					<Anchor point="CENTER" relativeKey="$parent.icon" x="0" y="0" />
+				</Anchors>
+				<Layers>
+					<Layer level="OVERLAY">
+						<Texture file="Interface\Buttons\CheckButtonHilight"
+							parentKey="ActiveTexture" alphaMode="ADD" />
+					</Layer>
+				</Layers>
+				<HighlightTexture name="$parentHighlight"
+					file="Interface\Buttons\ButtonHilight-Square" alphaMode="ADD" />
+				<Scripts>
+					<OnClick function="MountListDragButton_OnClick" />
+					<OnEnter>
+            GameTooltip:SetOwner(self, "ANCHOR_LEFT");
+            local spellID = self:GetParent().spellID;
+            if (spellID) then
+              MountJournalMountButton_UpdateTooltip(self:GetParent());
+              self.showingTooltip = true;
+            end
+          </OnEnter>
+					<OnLeave>
+            GameTooltip:Hide();
+            self.showingTooltip = false;
+          </OnLeave>
+					<OnLoad>
+            self:RegisterForClicks("LeftButtonUp", "RightButtonUp");
+            self:RegisterForDrag("LeftButton");
+          </OnLoad>
+					<OnDragStart>
+            C_MountJournal.Pickup(self:GetParent().index);
+          </OnDragStart>
+				</Scripts>
+			</Button> -->
+		</Frames>
+		<HighlightTexture atlas="PetList-ButtonHighlight" />
+		<Scripts>
+			<OnLoad>
+        		self:RegisterForClicks("LeftButtonUp")
+      		</OnLoad>
+			<OnShow method="OnShow" />
+			<OnClick method="OnClick" />
+			<OnHide method="OnHide" />
+		</Scripts>
+	</Button>
+</Ui>

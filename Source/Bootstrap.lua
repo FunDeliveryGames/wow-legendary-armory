@@ -1,12 +1,12 @@
 local addonName, AddonTbl = ...
 
----@type LegendaryArmory
-local LegendaryArmory = AddonTbl.LegendaryArmory
+---@type LA_API
+local API = AddonTbl.LA_API
 
 ---@type Logger
-local Logger = LegendaryArmory.Logger
+local Logger = API.Logger
 ---@type Config
-local Config = LegendaryArmory.Config
+local Config = API.Config
 
 ---@class Bootstrap
 local Bootstrap = {}
@@ -14,8 +14,8 @@ local Bootstrap = {}
 -- Check whether any optional dependencies are loaded.
 ---@param self Bootstrap
 function Bootstrap:ProcessOptionalDependencies()
-    LegendaryArmory.Variables.tomTomAvailable = TomTom ~= nil
-    LegendaryArmory.Variables.mpeAvailable = MapPinEnhanced ~= nil
+    API.Variables.tomTomAvailable = TomTom ~= nil
+    API.Variables.mpeAvailable = MapPinEnhanced ~= nil
 end
 
 ---@param self Bootstrap
@@ -24,8 +24,8 @@ function Bootstrap:OnAddonLoaded()
 
     self:ProcessOptionalDependencies() -- Should be before any other initializations!
 
-    LegendaryArmory.AddonSettings:ProcessAccountSave()
-    LegendaryArmory.AddonSettings:ProcessCharacterSave()
+    API.AddonSettings:ProcessAccountSave()
+    API.AddonSettings:ProcessCharacterSave()
 
     -- Logger:Log("[LegendaryArmory Bootstrap] OnAddonLoaded finish")
 end
@@ -34,7 +34,7 @@ end
 function Bootstrap:OnPlayerLogin()
     -- Logger:Log("[LegendaryArmory Bootstrap] OnPlayerLogin start...")
 
-    LegendaryArmory.AddonSettings:Init()
+    API.AddonSettings:Init()
 
     -- Logger:Log("[LegendaryArmory Bootstrap] OnPlayerLogin finish")
 end

@@ -1,12 +1,12 @@
 local addonName, AddonTbl = ...
 
----@type LegendaryArmory
-local LegendaryArmory = AddonTbl.LegendaryArmory
+---@type LA_API
+local API = AddonTbl.LA_API
 
 ---@type Logger
-local Logger = LegendaryArmory.Logger
+local Logger = API.Logger
 ---@type Lockit
-local Lockit = LegendaryArmory.Lockit
+local Lockit = API.Lockit
 
 --#region Constants
 
@@ -102,7 +102,7 @@ local function SetFromTexture(self)
     end
 
     local canSet = true
-    local codeTypes = LegendaryArmory.Definitions.CodeType
+    local codeTypes = API.Definitions.CodeType
     if type == codeTypes.Item then
         texture = C_Item.GetItemIconByID(code)
     elseif type == codeTypes.Spell then
@@ -131,7 +131,7 @@ end
 ---@param frameType string Game entity type from [CodeType](lua://CodeType).
 ---@param frameCode number Corresponding in-game ID (e.g., `Item` ID).
 function LegendaryArmory_CustomActionWidgetMixin:SetFrameInfo(frameType, frameCode)
-    if not (frameType and FindInTable(LegendaryArmory.Definitions.CodeType, frameType) and frameCode) then
+    if not (frameType and FindInTable(API.Definitions.CodeType, frameType) and frameCode) then
         return
     end
 
@@ -258,7 +258,7 @@ function LegendaryArmory_CustomActionWidgetMixin:OnEnter()
     local tooltip = GameTooltip
     tooltip:SetOwner(self, self.tooltipAnchor or DEFAULT_TOOLTIP_ANCHOR)
 
-    local codeTypes = LegendaryArmory.Definitions.CodeType
+    local codeTypes = API.Definitions.CodeType
     if type == codeTypes.Item then
         tooltip:SetItemByID(code)
     elseif type == codeTypes.Spell then
@@ -283,7 +283,7 @@ end
 
 --#region Xml annotations
 
---- `LegendaryArmoryCustomActionWidgetTemplate`
+--- `LegendaryArmory_CustomActionWidgetTemplate`
 ---@class CustomActionWidgetXml : Frame
 ---@field Icon Texture
 ---@field CircleMask MaskTexture

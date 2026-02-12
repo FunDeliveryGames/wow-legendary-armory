@@ -1,0 +1,48 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.blizzard.com/wow/ui/ https://raw.githubusercontent.com/Gethe/wow-ui-source/live/Interface/AddOns/Blizzard_SharedXML/UI.xsd">
+    <Frame name="LegendaryArmory_LegendaryDisplayFrameTemplate"
+        mixin="LegendaryArmory_LegendaryDisplayFrameMixin" virtual="true"
+        enableMouse="true" hidden="true">
+        <!-- TODO: fix it -->
+        <Frames>
+            <Frame parentKey="LegendaryDisplay">
+                <Anchors>
+                    <Anchor point="TOPLEFT" relativeKey="$parent.RightInset" relativePoint="TOPLEFT"
+                        x="3" y="-3" />
+                    <Anchor point="BOTTOMRIGHT" relativeKey="$parent.RightInset"
+                        relativePoint="BOTTOMRIGHT" x="-3" y="3" />
+                </Anchors>
+                <Layers>
+                    <Layer level="BACKGROUND">
+                        <Texture name="Background"
+                            file="Interface\PetBattles\MountJournal-BG" setAllPoints="true">
+                            <TexCoords left="0" right="0.78515625" top="0" bottom="1" />
+                        </Texture>
+                    </Layer>
+                </Layers>
+                <Frames>
+                    <Frame parentKey="ShadowOverlay" inherits="ShadowOverlayTemplate"
+                        useParentLevel="true" setAllPoints="true" />
+                    <DressUpModel parentKey="Model" mixin="ItemModelBaseMixin">
+                        <Size x="78" y="104" />
+                        <Anchors>
+                            <Anchor point="TOPLEFT" />
+                        </Anchors>
+                    </DressUpModel>
+                    <!-- <Frame parentKey="ModelSceneControls"
+					inherits="ModelSceneControlFrameTemplate">
+						<Anchors>
+							<Anchor point="BOTTOM" x="0" y="10" />
+						</Anchors>
+					</Frame> -->
+                </Frames>
+            </Frame>
+        </Frames>
+        <Scripts>
+            <OnLoad method="OnLoad" />
+            <OnShow method="OnShow" />
+            <OnHide method="OnHide" />
+        </Scripts>
+    </Frame>
+</Ui>

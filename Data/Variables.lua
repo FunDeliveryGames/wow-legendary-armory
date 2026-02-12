@@ -1,7 +1,7 @@
 local addonName, AddonTbl = ...
 
----@type LegendaryArmory
-local LegendaryArmory = AddonTbl.LegendaryArmory
+---@type LA_API
+local API = AddonTbl.LA_API
 
 --- Table containing all addon runtime variables.
 ---@class Variables
@@ -13,4 +13,4 @@ local Variables = {
     tomTomAvailable = false,
     mpeAvailable = false
 }
-LegendaryArmory.Variables = Variables
+API.Variables = Variables

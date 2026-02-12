@@ -1,12 +1,12 @@
 local addonName, AddonTbl = ...
 
----@type LegendaryArmory
-local LegendaryArmory = AddonTbl.LegendaryArmory
+---@type LA_API
+local API = AddonTbl.LA_API
 
 ---@type Logger
-local Logger = LegendaryArmory.Logger
+local Logger = API.Logger
 ---@type Config
-local Config = LegendaryArmory.Config
+local Config = API.Config
 
 --#region Constants
 
@@ -20,7 +20,7 @@ local COLLECTIONS_TABS_COUNT = 7
 ---@class CollectionsExtension
 ---@field Armory Armory
 local CollectionsExtension = {}
-LegendaryArmory.CollectionsExtension = CollectionsExtension
+API.CollectionsExtension = CollectionsExtension
 
 ---@param self CollectionsExtension
 ---@param frame Frame CollectionsJournal
@@ -93,7 +93,7 @@ function CollectionsExtension:Init()
     )
 end
 
-EventUtil.ContinueOnAddOnLoaded(LegendaryArmory.Definitions.DependencyAddonName.collectionsJournal,
+EventUtil.ContinueOnAddOnLoaded(API.Definitions.DependencyAddonName.collectionsJournal,
     function()
         CollectionsExtension:Init()
     end

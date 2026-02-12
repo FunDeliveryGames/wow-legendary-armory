@@ -5,7 +5,7 @@
     Generic template to display an icon with a tooltip and text
     frameType is a value of `Definitions.CodeType`
     -->
-    <Frame name="LegendaryArmoryCustomActionWidgetTemplate"
+    <Frame name="LegendaryArmory_CustomActionWidgetTemplate"
         mixin="LegendaryArmory_CustomActionWidgetMixin" virtual="true">
         <KeyValues>
             <KeyValue key="iconSizeX" value="24" type="number" />

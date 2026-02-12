@@ -1,7 +1,7 @@
 local addonName, AddonTbl = ...
 
---- Addon master-table containing references to all components.
----@class LegendaryArmory
+--- Addon API table containing references to all components.
+---@class LA_API
 ---@field Logger Logger
 ---@field Config Config
 ---@field Lockit Lockit
@@ -9,5 +9,5 @@ local addonName, AddonTbl = ...
 ---@field Variables Variables
 ---@field AddonSettings LegendaryArmorySettings
 ---@field CollectionsExtension CollectionsExtension
-local LegendaryArmory = {}
-AddonTbl.LegendaryArmory = LegendaryArmory
+local LA_API = {}
+AddonTbl.LA_API = LA_API

@@ -1,12 +1,12 @@
 local addonName, AddonTbl = ...
 
----@type LegendaryArmory
-local LegendaryArmory = AddonTbl.LegendaryArmory
+---@type LA_API
+local API = AddonTbl.LA_API
 
 ---@type Logger
-local Logger = LegendaryArmory.Logger
+local Logger = API.Logger
 ---@type Lockit
-local Lockit = LegendaryArmory.Lockit
+local Lockit = API.Lockit
 
 --#region Constants
 
@@ -14,7 +14,7 @@ local STATIC_POPUP_ADDON_LINK_ID = "StaticPopup_LegendaryArmoryAddonLink"
 --#endregion
 
 ---@class AddonSettingsFrame : AddonSettingsFrameXml
-LegendaryArmorySettingsFrameMixin = {}
+LegendaryArmory_SettingsFrameMixin = {}
 
 ---@param self MagicButton
 ---@param data Link
@@ -38,7 +38,7 @@ local function SetupLinkButton(self, data, tooltipText)
 end
 
 ---@param self AddonSettingsFrame
-function LegendaryArmorySettingsFrameMixin:OnLoad()
+function LegendaryArmory_SettingsFrameMixin:OnLoad()
     -- Logger:Log("SettingsFrame OnLoad start...")
 
     self.TitlePanel.Text:SetText(Lockit.UI_ADDON_NAME)
@@ -49,7 +49,7 @@ function LegendaryArmorySettingsFrameMixin:OnLoad()
     self.LocalizationSection:Layout()
 
     -- Footer with links
-    local defs = LegendaryArmory.Definitions
+    local defs = API.Definitions
     local links = self.Footer.Links
     links.Text:SetText(Lockit.UI_SETTINGS_LINKS_TITLE)
     SetupLinkButton(links.CurseForge, defs.Links.CurseForge, Lockit.UI_SETTINGS_ADDON_LINK_TOOLTIP_CURSEFORGE)
@@ -60,7 +60,7 @@ function LegendaryArmorySettingsFrameMixin:OnLoad()
 end
 
 ---@param self AddonSettingsFrame
-function LegendaryArmorySettingsFrameMixin:OnShow()
+function LegendaryArmory_SettingsFrameMixin:OnShow()
     -- Logger:Log("SettingsFrame OnShow start...")
 end
 
@@ -117,7 +117,7 @@ StaticPopupDialogs[STATIC_POPUP_ADDON_LINK_ID] = {
 ---@class AddonSettingsFrameFooterXml : Frame
 ---@field Links AddonSettingsFrameFooterLinksXml
 
---- `LegendaryArmorySettingsFrameTemplate`
+--- `LegendaryArmory_SettingsFrameTemplate`
 ---@class AddonSettingsFrameXml : Frame
 ---@field TitlePanel AddonSettingsFrameTitlePanelXml
 ---@field LocalizationSection AddonSettingsFrameLocalizationSectionXml

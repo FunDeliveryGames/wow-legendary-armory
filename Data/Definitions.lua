@@ -1,12 +1,12 @@
 local addonName, AddonTbl = ...
 
----@type LegendaryArmory
-local LegendaryArmory = AddonTbl.LegendaryArmory
+---@type LA_API
+local API = AddonTbl.LA_API
 
 --- Table containing internal variables, enums, etc.
 ---@class Definitions
 local Definitions = {}
-LegendaryArmory.Definitions = Definitions
+API.Definitions = Definitions
 
 --- Game entity ID type used to retrieve its data from the Blizzard API. Primarly used for displaying tooltips of the corresponding type.
 ---@class (exact) CodeType

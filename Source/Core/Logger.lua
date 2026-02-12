@@ -1,7 +1,7 @@
 local addonName, AddonTbl = ...
 
----@type LegendaryArmory
-local LegendaryArmory = AddonTbl.LegendaryArmory
+---@type LA_API
+local API = AddonTbl.LA_API
 
 --#region Constants
 
@@ -12,7 +12,7 @@ local CONTROL_SAVE_KEY = "logsEnabled"
 ---@class Logger
 ---@field logsEnabled boolean Top-level toggle to control logging
 local Logger = {}
-LegendaryArmory.Logger = Logger
+API.Logger = Logger
 
 --- Log a formatted string to the console if logging is enabled.
 --- Acts as a wrapper around `print(string.format(...))`.
@@ -46,7 +46,7 @@ end
 ---@param self Logger
 function Logger:Init()
     self.logsEnabled = LegendaryArmoryAccountData ~= nil and LegendaryArmoryAccountData.logsEnabled
-        or LegendaryArmory.Config.DEFAULT_ACCOUNT_DATA.logsEnabled
+        or API.Config.DEFAULT_ACCOUNT_DATA.logsEnabled
 
     do
         local function OnSettingChanged(_, changedVarKey, newValue)
@@ -55,6 +55,6 @@ function Logger:Init()
             end
         end
 
-        EventRegistry:RegisterCallback(LegendaryArmory.Definitions.Events.SETTING_CHANGE, OnSettingChanged, self)
+        EventRegistry:RegisterCallback(API.Definitions.Events.SETTING_CHANGE, OnSettingChanged, self)
     end
 end

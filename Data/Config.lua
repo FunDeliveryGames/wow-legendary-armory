@@ -1,12 +1,12 @@
 local addonName, AddonTbl = ...
 
----@type LegendaryArmory
-local LegendaryArmory = AddonTbl.LegendaryArmory
+---@type LA_API
+local API = AddonTbl.LA_API
 
 --- Table containing external parameters used by the addon.
 ---@class Config
 local Config = {}
-LegendaryArmory.Config = Config
+API.Config = Config
 
 --#region Save Data
 
@@ -16,7 +16,7 @@ LegendaryArmory.Config = Config
 ---@field trackingType WaypointTrackingType Type of tracking used to set waypoints.
 Config.DEFAULT_ACCOUNT_DATA = {
     logsEnabled = false,
-    trackingType = LegendaryArmory.Definitions.WaypointTrackingType.superTrack
+    trackingType = API.Definitions.WaypointTrackingType.superTrack
 }
 
 --- Character Save Data
@@ -24,3 +24,90 @@ Config.DEFAULT_ACCOUNT_DATA = {
 Config.DEFAULT_CHARACTER_DATA = {
 }
 --#endregion
+
+---@class (exact) LegendaryData
+---@field expansion number
+---@field isItemSet boolean? Whether the legendary is a part of a set. Used to display the set name and display Off Hand items.
+---@field itemSetID number?
+---@field itemCodeMain number
+---@field itemCodeOff number?
+---@field appearanceIDMain number Can be found in Wago [ItemAppearance DB](https://wago.tools/db2/ItemAppearance) using DisplayID from WoWHead.
+---@field appearanceIDOff number?
+
+---@type LegendaryData[]
+Config.Legendaries = {
+    -- Sulfuras, Hand of Ragnaros
+    {
+        expansion = LE_EXPANSION_CLASSIC,
+        itemCodeMain = 17182,
+        appearanceIDMain = 5131
+    },
+    -- Thunderfury, Blessed Blade of the Windseeker
+    {
+        expansion = LE_EXPANSION_CLASSIC,
+        itemCodeMain = 19019,
+        appearanceIDMain = 5353
+    },
+    -- The Twin Blades of Azzinoth
+    {
+        expansion = LE_EXPANSION_BURNING_CRUSADE,
+        isItemSet = true,
+        itemSetID = 699,
+        itemCodeMain = 32837,
+        itemCodeOff = 32838,
+        appearanceIDMain = 8460,
+        appearanceIDOff = 8461
+    },
+    -- Thori'dal, the Stars' Fury
+    {
+        expansion = LE_EXPANSION_BURNING_CRUSADE,
+        itemCodeMain = 34334,
+        appearanceIDMain = 8925
+    },
+    -- Val'anyr, Hammer of Ancient Kings
+    {
+        expansion = LE_EXPANSION_WRATH_OF_THE_LICH_KING,
+        itemCodeMain = 46017,
+        appearanceIDMain = 11613
+    },
+    -- Shadowmourne
+    {
+        itemCodeMain = 49623,
+        expansion = LE_EXPANSION_WRATH_OF_THE_LICH_KING,
+        appearanceIDMain = 12136
+    },
+    -- Dragonwrath, Tarecgosa's Rest
+    {
+        itemCodeMain = 71086,
+        expansion = LE_EXPANSION_CATACLYSM,
+        appearanceIDMain = 15522
+    },
+    -- Fangs of the Father
+    {
+        expansion = LE_EXPANSION_CATACLYSM,
+        isItemSet = true,
+        itemSetID = 1087,
+        itemCodeMain = 77949,
+        itemCodeOff = 77950,
+        appearanceIDMain = 16977,
+        appearanceIDOff = 16977
+    },
+    -- Rae'shalare, Death's Whisper
+    {
+        itemCodeMain = 186414,
+        expansion = LE_EXPANSION_SHADOWLANDS,
+        appearanceIDMain = 43276
+    },
+    -- Nasz'uro, the Unbound Legacy
+    {
+        itemCodeMain = 204177,
+        expansion = LE_EXPANSION_DRAGONFLIGHT,
+        appearanceIDMain = 80366
+    },
+    -- Fyr'alath the Dreamrender
+    {
+        itemCodeMain = 206448,
+        expansion = LE_EXPANSION_DRAGONFLIGHT,
+        appearanceIDMain = 81425
+    }
+}

@@ -1,12 +1,12 @@
 local addonName, AddonTbl = ...
 
----@type LegendaryArmory
-local LegendaryArmory = AddonTbl.LegendaryArmory
+---@type LA_API
+local API = AddonTbl.LA_API
 
 ---@type Logger
-local Logger = LegendaryArmory.Logger
+local Logger = API.Logger
 ---@type Lockit
-local Lockit = LegendaryArmory.Lockit
+local Lockit = API.Lockit
 
 --#region Constants
 
@@ -28,7 +28,7 @@ LegendaryArmory_WaypointTrackerMixin = {}
 
 ---@param tomtomWaypoint table
 local function ClearTomTomWaypoint(tomtomWaypoint)
-    if not LegendaryArmory.Variables.tomTomAvailable then
+    if not API.Variables.tomTomAvailable then
         return
     end
 
@@ -36,7 +36,7 @@ local function ClearTomTomWaypoint(tomtomWaypoint)
 end
 
 local function SetTomTomWaypoint()
-    if not LegendaryArmory.Variables.tomTomAvailable then
+    if not API.Variables.tomTomAvailable then
         return
     end
 
@@ -77,7 +77,7 @@ end
 ---@param tomtomWaypoint table?
 ---@return boolean state -- Whether TomTom waypoint is valid and active.
 local function CheckTomTomWaypoint(tomtomWaypoint)
-    if not LegendaryArmory.Variables.tomTomAvailable or not tomtomWaypoint then
+    if not API.Variables.tomTomAvailable or not tomtomWaypoint then
         return false
     end
 
@@ -182,12 +182,12 @@ function LegendaryArmory_WaypointTrackerMixin:Prepare()
     self.Update = function(data)
         local state = false
 
-        if LegendaryArmoryAccountData.trackingType == LegendaryArmory.Definitions.WaypointTrackingType.tomtom then
+        if LegendaryArmoryAccountData.trackingType == API.Definitions.WaypointTrackingType.tomtom then
             state = CheckTomTomWaypoint(data.tomtom)
             if state == false then
                 data.tomtom = nil
             end
-        elseif LegendaryArmoryAccountData.trackingType == LegendaryArmory.Definitions.WaypointTrackingType.mpe then
+        elseif LegendaryArmoryAccountData.trackingType == API.Definitions.WaypointTrackingType.mpe then
             state = CheckMPEWaypoint(data)
         else
             state = CheckSuperTrackPin(data.poiID)
@@ -197,9 +197,9 @@ function LegendaryArmory_WaypointTrackerMixin:Prepare()
     end
 
     self.Activate = function(data)
-        if LegendaryArmoryAccountData.trackingType == LegendaryArmory.Definitions.WaypointTrackingType.tomtom then
+        if LegendaryArmoryAccountData.trackingType == API.Definitions.WaypointTrackingType.tomtom then
             SetTomTomWaypoint(data)
-        elseif LegendaryArmoryAccountData.trackingType == LegendaryArmory.Definitions.WaypointTrackingType.mpe then
+        elseif LegendaryArmoryAccountData.trackingType == API.Definitions.WaypointTrackingType.mpe then
             AddMPEWaypoint(data)
         else
             C_SuperTrack.SetSuperTrackedMapPin(Enum.SuperTrackingMapPinType.AreaPOI, data.poiID)
@@ -209,9 +209,9 @@ function LegendaryArmory_WaypointTrackerMixin:Prepare()
     end
 
     self.Clear = function(data)
-        if LegendaryArmoryAccountData.trackingType == LegendaryArmory.Definitions.WaypointTrackingType.tomtom then
+        if LegendaryArmoryAccountData.trackingType == API.Definitions.WaypointTrackingType.tomtom then
             ClearTomTomWaypoint(data.tomtom)
-        elseif LegendaryArmoryAccountData.trackingType == LegendaryArmory.Definitions.WaypointTrackingType.mpe then
+        elseif LegendaryArmoryAccountData.trackingType == API.Definitions.WaypointTrackingType.mpe then
             -- TODO: Add a method when new MPE API arrives.
             return
         else
@@ -311,7 +311,7 @@ function LegendaryArmory_WaypointTrackerMixin:DisplayDelveTooltip(owner, anchor,
         if self.isActive then
             GameTooltip_AddHighlightLine(tooltip, Lockit.UI_DELVE_INSTANCE_BUTTON_TOOLTIP_CURRENT_TEXT, true)
 
-            if LegendaryArmoryAccountData.trackingType ~= LegendaryArmory.Definitions.WaypointTrackingType.mpe then
+            if LegendaryArmoryAccountData.trackingType ~= API.Definitions.WaypointTrackingType.mpe then
                 GameTooltip_AddInstructionLine(tooltip, Lockit.UI_DELVE_INSTANCE_BUTTON_TOOLTIP_CLEAR_INSTRUCTION, true)
             else
                 -- TODO: Remove when new MPE API arrives.

@@ -1,10 +1,10 @@
 local _, AddonTbl = ...
 
----@type LegendaryArmory
-local LegendaryArmory = AddonTbl.LegendaryArmory
+---@type LA_API
+local API = AddonTbl.LA_API
 
 ---@type Logger
-local Logger = LegendaryArmory.Logger
+local Logger = API.Logger
 
 ---@class Lockit
 local Lockit = setmetatable(
@@ -15,7 +15,7 @@ local Lockit = setmetatable(
         end
     }
 )
-LegendaryArmory.Lockit = Lockit
+API.Lockit = Lockit
 -- ====================== NO ADDON DATA BELOW, ONLY LOCKIT ===================================================
 
 -- #region Lockit rules

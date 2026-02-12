@@ -1,12 +1,12 @@
 local addonName, AddonTbl = ...
 
----@type LegendaryArmory
-local LegendaryArmory = AddonTbl.LegendaryArmory
+---@type LA_API
+local API = AddonTbl.LA_API
 
 ---@type Logger
-local Logger = LegendaryArmory.Logger
+local Logger = API.Logger
 ---@type Config
-local Config = LegendaryArmory.Config
+local Config = API.Config
 
 --#region Constants
 
@@ -21,7 +21,7 @@ local CJ_ARMORY_TAB_BUTTON_ID = 7
 ---@field Frame ArmoryFrame
 ---@field TabButton Button
 local Armory = {}
-LegendaryArmory.CollectionsExtension.Armory = Armory
+API.CollectionsExtension.Armory = Armory
 
 --- Create a tab button in CollectionsJournal to open Armory.
 ---@param self Armory
@@ -43,7 +43,7 @@ end
 function Armory:CreateArmoryFrame(CollectionsJournal)
     ---@type ArmoryFrame
     local frame = CreateFrame("Frame", "$parent.ArmoryFrame", CollectionsJournal,
-        "LegendaryArmoryArmoryFrameTemplate")
+        "LegendaryArmory_ArmoryFrameTemplate")
 
     self.Frame = frame
 end

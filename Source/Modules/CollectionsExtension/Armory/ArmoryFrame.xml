@@ -1,20 +1,85 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://www.blizzard.com/wow/ui/ https://raw.githubusercontent.com/Gethe/wow-ui-source/live/Interface/AddOns/Blizzard_SharedXML/UI.xsd">
-	<Frame name="LegendaryArmoryArmoryFrameTemplate" mixin="LegendaryArmory_ArmoryFrameMixin"
+	<Frame name="LegendaryArmory_ArmoryFrameTemplate" mixin="LegendaryArmory_ArmoryFrameMixin"
 		virtual="true" enableMouse="true" hidden="true" setAllPoints="true">
 		<Layers>
-			<Layer level="OVERLAY">
-				<FontString parentKey="Title" inherits="GameFontNormalLarge2"
-					justifyH="LEFT" text="ARMORY">
-					<Anchors>
-						<Anchor point="CENTER" />
-					</Anchors>
-				</FontString>
-			</Layer>
 		</Layers>
 		<Frames>
+			<Frame parentKey="LeftInset" useParentLevel="true" inherits="InsetFrameTemplate">
+				<Size x="260" y="496" />
+				<Anchors>
+					<Anchor point="TOPLEFT" x="4" y="-60" />
+					<Anchor point="BOTTOMLEFT" x="4" y="26" />
+				</Anchors>
+			</Frame>
 
+			<!-- FOR FUTURE -->
+			<!-- <DropdownButton parentKey="FilterDropdown"
+			inherits="WowStyle1FilterDropdownTemplate">
+				<KeyValues>
+					<KeyValue key="resizeToText" type="boolean" value="false" />
+				</KeyValues>
+				<Anchors>
+					<Anchor point="TOPRIGHT" relativeKey="$parent.LeftInset" x="-5" y="-10" />
+				</Anchors>
+			</DropdownButton> -->
+
+			<Frame parentKey="LegendariesList" inherits="WowScrollBoxList" frameStrata="HIGH">
+				<Anchors>
+					<Anchor point="TOPLEFT" relativeKey="$parent.LeftInset" x="3" y="-5" />
+					<Anchor point="BOTTOMRIGHT" relativeKey="$parent.LeftInset" x="-2" y="3" />
+				</Anchors>
+			</Frame>
+
+			<EventFrame parentKey="ScrollBar" inherits="MinimalScrollBar" frameStrata="HIGH">
+				<Anchors>
+					<Anchor point="TOPLEFT" relativeKey="$parent.LegendariesList"
+						relativePoint="TOPRIGHT" x="8" y="0" />
+					<Anchor point="BOTTOMLEFT" relativeKey="$parent.LegendariesList"
+						relativePoint="BOTTOMRIGHT" x="8" y="-1" />
+				</Anchors>
+			</EventFrame>
+
+			<!-- ================== -->
+
+			<Frame parentKey="RightInset" useParentLevel="true" inherits="InsetFrameTemplate">
+				<Anchors>
+					<Anchor point="TOPRIGHT" x="-6" y="-60" />
+					<Anchor point="BOTTOMLEFT" relativeKey="$parent.LeftInset"
+						relativePoint="BOTTOMRIGHT" x="20" y="0" />
+				</Anchors>
+			</Frame>
+
+			<Frame parentKey="LegendaryPreview">
+				<Anchors>
+					<Anchor point="TOPLEFT" relativeKey="$parent.RightInset" relativePoint="TOPLEFT"
+						x="3" y="-3" />
+					<Anchor point="BOTTOMRIGHT" relativeKey="$parent.RightInset"
+						relativePoint="BOTTOMRIGHT" x="-3" y="3" />
+				</Anchors>
+				<Layers>
+					<Layer level="BACKGROUND">
+						<Texture name="Background"
+							file="Interface\PetBattles\MountJournal-BG" setAllPoints="true">
+							<TexCoords left="0" right="0.78515625" top="0" bottom="1" />
+						</Texture>
+					</Layer>
+					<Layer level="OVERLAY">
+						<FontString parentKey="Name" inherits="GameFontNormal"
+							justifyH="LEFT" maxLines="2">
+							<Size x="147" y="0" />
+							<Anchors>
+								<Anchor point="TOP" />
+							</Anchors>
+						</FontString>
+					</Layer>
+				</Layers>
+				<Frames>
+					<Frame parentKey="ShadowOverlay" inherits="ShadowOverlayTemplate"
+						useParentLevel="true" setAllPoints="true" />
+				</Frames>
+			</Frame>
 		</Frames>
 		<Scripts>
 			<OnLoad method="OnLoad" />

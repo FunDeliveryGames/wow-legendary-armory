@@ -1,16 +1,16 @@
 local addonName, AddonTbl = ...
 
----@type LegendaryArmory
-local LegendaryArmory = AddonTbl.LegendaryArmory
+---@type LA_API
+local API = AddonTbl.LA_API
 
 ---@type Logger
-local Logger = LegendaryArmory.Logger
+local Logger = API.Logger
 ---@type Lockit
-local Lockit = LegendaryArmory.Lockit
+local Lockit = API.Lockit
 ---@type Config
-local Config = LegendaryArmory.Config
+local Config = API.Config
 ---@type Definitions
-local Definitions = LegendaryArmory.Definitions
+local Definitions = API.Definitions
 
 --#region Constants
 
@@ -23,53 +23,7 @@ local SETTING_PREFIX = tostring(addonName) .. "_"
 ---@field rootCategory table
 ---@field optionsCategory table
 local AddonSettings = {}
-LegendaryArmory.AddonSettings = AddonSettings
-
---#region Addon Compartment
-
---- Used in `TOC` file for [AddonCompartmentFuncOnEnter](https://warcraft.wiki.gg/wiki/TOC_format#AddonCompartmentFuncOnEnter).
----@param addonName string
----@param menuButtonFrame table
-function LegendaryArmory_CompartmentOnEnter(addonName, menuButtonFrame)
-    local tooltip = GameTooltip
-
-    tooltip:SetOwner(menuButtonFrame, "ANCHOR_NONE")
-    tooltip:SetPoint("TOPRIGHT", menuButtonFrame, "TOPLEFT")
-    GameTooltip_SetTitle(tooltip, Lockit.UI_ADDON_NAME, nil, true)
-    GameTooltip_AddBlankLineToTooltip(tooltip)
-    GameTooltip_AddNormalLine(tooltip, Lockit.UI_COMPARTMENT_DESCRIPTION_LEFT_CLICK, true)
-    GameTooltip_AddNormalLine(tooltip, Lockit.UI_COMPARTMENT_DESCRIPTION_RIGHT_CLICK, true)
-
-    tooltip:Show()
-end
-
---- Used in `TOC` file for [AddonCompartmentFuncOnLeave](https://warcraft.wiki.gg/wiki/TOC_format#AddonCompartmentFuncOnLeave).
----@param addonName string
----@param menuButtonFrame table
-function LegendaryArmory_CompartmentOnLeave(addonName, menuButtonFrame)
-    GameTooltip:Hide()
-end
-
---- Global function to open addon settings. Used in `TOC` file for [AddonCompartmentFunc](https://warcraft.wiki.gg/wiki/TOC_format#AddonCompartmentFunc).
----@param addonName string
----@param buttonName string
-function LegendaryArmory_CompartmentOnClick(addonName, buttonName)
-    if not (Settings and Settings.OpenToCategory) then
-        return
-    end
-
-    local id = ""
-
-    if buttonName == Definitions.ButtonAlias.leftClick then
-        id = AddonSettings.rootCategory:GetID()
-    elseif buttonName == Definitions.ButtonAlias.rightClick then
-        id = AddonSettings.optionsCategory:GetID()
-    end
-
-    Settings.OpenToCategory(id)
-end
-
---#endregion
+API.AddonSettings = AddonSettings
 
 --#region SavedVariables
 
@@ -111,8 +65,8 @@ function AddonSettings:ProcessAccountSave()
         self:RemoveRetiredKeys(LegendaryArmoryAccountData, Config.DEFAULT_ACCOUNT_DATA)
 
         -- Reset Tracking Type to the default if the addon selected in the save is not available.
-        if (LegendaryArmoryAccountData.trackingType == Definitions.WaypointTrackingType.tomtom and not LegendaryArmory.Variables.tomTomAvailable)
-            or (LegendaryArmoryAccountData.trackingType == Definitions.WaypointTrackingType.mpe and not LegendaryArmory.Variables.mpeAvailable)
+        if (LegendaryArmoryAccountData.trackingType == Definitions.WaypointTrackingType.tomtom and not API.Variables.tomTomAvailable)
+            or (LegendaryArmoryAccountData.trackingType == Definitions.WaypointTrackingType.mpe and not API.Variables.mpeAvailable)
         then
             LegendaryArmoryAccountData.trackingType = Definitions.WaypointTrackingType.superTrack
         end
@@ -223,7 +177,7 @@ function AddonSettings:Init()
 
     do
         local settingsFrame = CreateFrame("Frame", "$parent.LegendaryArmorySettings", nil,
-            "LegendaryArmorySettingsFrameTemplate")
+            "LegendaryArmory_SettingsFrameTemplate")
         local root, _ = Settings.RegisterCanvasLayoutCategory(settingsFrame, Lockit.UI_ADDON_NAME)
         Settings.RegisterAddOnCategory(root)
         self.rootCategory = root

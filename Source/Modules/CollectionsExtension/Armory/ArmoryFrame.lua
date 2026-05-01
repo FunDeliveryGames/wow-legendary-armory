@@ -15,27 +15,26 @@ local Config = API.Config
 --- A list with all Delves displayed in the EncounterJournal.
 ---@class (exact) ArmoryFrame : ArmoryFrameXml
 ---@field dataProvider table
----@field selectedLegendary LegendaryListButton
+---@field selectedLegendary LegendaryData
 LegendaryArmory_ArmoryFrameMixin = {}
 
 ---@param self ArmoryFrame
 function LegendaryArmory_ArmoryFrameMixin:UpdatePreview()
     -- Logger:Log("[ArmoryFrame] Preview update")
 
-    local data = self.selectedLegendary:GetElementData()
+    local data = self.selectedLegendary
     local item = Item:CreateFromItemID(data.itemCodeMain)
 
     item:ContinueOnItemLoad(function()
-        local name = data.isItemSet
-            and C_Item.GetItemSetInfo(data.itemSetID)
+        local name = data.isItemSet and C_Item.GetItemSetInfo(data.itemSetID)
             or item:GetItemName()
         self.LegendaryPreview.Name:SetText(name)
     end)
 end
 
 ---@param self ArmoryFrame
-function LegendaryArmory_ArmoryFrameMixin:UpdateList()
-    -- Logger:Log("[ArmoryFrame] List update")
+function LegendaryArmory_ArmoryFrameMixin:Refresh()
+    -- Logger:Log("[ArmoryFrame] Refresh")
 
     local newDataProvider = CreateDataProvider()
 
@@ -46,36 +45,48 @@ function LegendaryArmory_ArmoryFrameMixin:UpdateList()
     self.LegendariesList:SetDataProvider(newDataProvider)
     self.dataProvider = newDataProvider
 
-    self:SelectLegendary(self.selectedLegendary)
+    self:SelectLegendary(self.selectedLegendary or Config.Legendaries[1])
 end
 
 ---@param self ArmoryFrame
----@param newLegendary LegendaryListButton
-function LegendaryArmory_ArmoryFrameMixin:SelectLegendary(newLegendary)
-    if newLegendary == nil then
-        -- Nothing has been selected before, force to select the 1st in the list
-        newLegendary = self.LegendariesList:FindFrameByPredicate(function(frame, elementData)
+---@param data LegendaryData
+function LegendaryArmory_ArmoryFrameMixin:SelectLegendary(data)
+    -- Logger:Log("[ArmoryFrame] Select: %d", data.itemCodeMain)
+
+    ---@type LegendaryData
+    local oldLegendary = self.selectedLegendary or nil
+
+    if oldLegendary then
+        if oldLegendary.itemCodeMain == data.itemCodeMain then
+            -- Logger:Log("[ArmoryFrame] The legendary is already selected.")
+            return
+        end
+
+        ---@type LegendaryListButton
+        local oldButton = self.LegendariesList:FindFrameByPredicate(function(frame, elementData)
             ---@cast elementData LegendaryData
-            return elementData.itemCodeMain == Config.Legendaries[1].itemCodeMain
+            return elementData.itemCodeMain == oldLegendary.itemCodeMain
         end)
-        self.selectedLegendary = newLegendary
+
+        if oldButton then
+            -- Logger:Log("[ArmoryFrame] Deselect old: %d", oldLegendary.itemCodeMain)
+
+            oldButton:Deselect()
+        end
     end
 
-    local oldLegendary = self.selectedLegendary
-    local oldItemCode = oldLegendary:GetElementData().itemCodeMain
+    ---@type LegendaryListButton
+    local newButton = self.LegendariesList:FindFrameByPredicate(function(frame, elementData)
+        ---@cast elementData LegendaryData
+        return elementData.itemCodeMain == data.itemCodeMain
+    end)
 
-    local newItemCode = newLegendary:GetElementData().itemCodeMain
-    self.selectedLegendary = newLegendary
+    if newButton then
+        newButton:Select()
+    end
 
-    -- Logger:Log("[ArmoryFrame] Select: %d", newItemCode)
-
+    self.selectedLegendary = data
     self:UpdatePreview()
-
-    newLegendary:Select()
-
-    if oldItemCode ~= newItemCode then
-        oldLegendary:Deselect()
-    end
 end
 
 ---@param self ArmoryFrame
@@ -91,9 +102,9 @@ function LegendaryArmory_ArmoryFrameMixin:OnLoad()
         local vertSpacing = 0
         view:SetPadding(topPadding, bottomPadding, leftPadding, rightPadding, vertSpacing);
 
-        ---@param button LegendaryListButton
-        local function OnClickCallback(button)
-            self:SelectLegendary(button)
+        ---@param data LegendaryData
+        local function OnClickCallback(data)
+            self:SelectLegendary(data)
         end
 
         ---@param button LegendaryListButton
@@ -112,7 +123,7 @@ end
 function LegendaryArmory_ArmoryFrameMixin:OnShow()
     -- Logger:Log("[ArmoryFrame] OnShow start")
 
-    self:UpdateList()
+    self:Refresh()
 end
 
 ---@param self ArmoryFrame

@@ -10,6 +10,13 @@
 
 --#region Blizzard tables annotations
 
+--- Format of elements in [ITEM_QUALITY_COLORS](https://www.townlong-yak.com/framexml/latest/Blizzard_Colors/ColorManager.lua#19) table
+---@class (exact) ItemQualityColorData : table
+---@field r number
+---@field g number
+---@field b number
+---@field hex string Color HEX markup
+---@field color colorRGBA
 --#endregion
 
 --#region FrameXML annotations

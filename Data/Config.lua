@@ -72,14 +72,14 @@ Config.Legendaries = {
     },
     -- Shadowmourne
     {
-        itemCodeMain = 49623,
         expansion = LE_EXPANSION_WRATH_OF_THE_LICH_KING,
+        itemCodeMain = 49623,
         appearanceIDMain = 12136
     },
     -- Dragonwrath, Tarecgosa's Rest
     {
-        itemCodeMain = 71086,
         expansion = LE_EXPANSION_CATACLYSM,
+        itemCodeMain = 71086,
         appearanceIDMain = 15522
     },
     -- Fangs of the Father
@@ -94,20 +94,21 @@ Config.Legendaries = {
     },
     -- Rae'shalare, Death's Whisper
     {
-        itemCodeMain = 186414,
+
         expansion = LE_EXPANSION_SHADOWLANDS,
+        itemCodeMain = 186414,
         appearanceIDMain = 43276
     },
     -- Nasz'uro, the Unbound Legacy
     {
-        itemCodeMain = 204177,
         expansion = LE_EXPANSION_DRAGONFLIGHT,
+        itemCodeMain = 204177,
         appearanceIDMain = 80366
     },
     -- Fyr'alath the Dreamrender
     {
-        itemCodeMain = 206448,
         expansion = LE_EXPANSION_DRAGONFLIGHT,
+        itemCodeMain = 206448,
         appearanceIDMain = 81425
     }
 }

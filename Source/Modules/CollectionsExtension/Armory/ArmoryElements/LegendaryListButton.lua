@@ -12,22 +12,23 @@ local Config = API.Config
 
 --#endregion
 
---- A list with all Delves displayed in the EncounterJournal.
+--- A button in the list of all Legendaries.
 ---@class (exact) LegendaryListButton : LegendaryListButtonXml
 ---@field isSelected boolean
----@field clickCallback fun(button: LegendaryListButton)
+---@field clickCallback fun(data: LegendaryData)
 ---@field GetElementData fun(): LegendaryData -- Added by WoW API as part of DataProvider logic
 LegendaryArmory_LegendaryListButtonMixin = {}
 
 ---@param self LegendaryListButton
 ---@param data LegendaryData
----@param clickCallback fun(button: LegendaryListButton)
+---@param clickCallback fun(data: LegendaryData)
 function LegendaryArmory_LegendaryListButtonMixin:Init(data, clickCallback)
     -- Logger:Log("[LegendaryListButton] Init start")
 
     self.Background:SetVertexColor(1, 1, 1, 1)
 
-    local colorData = ITEM_QUALITY_COLORS[Enum.ItemQuality.Legendary]
+    ---@type ItemQualityColorData
+    local colorData = ColorManager.GetColorDataForItemQuality(Enum.ItemQuality.Legendary)
     if colorData then
         self.IconBorder:SetVertexColor(colorData.r, colorData.g, colorData.b)
     else
@@ -70,7 +71,7 @@ function LegendaryArmory_LegendaryListButtonMixin:OnClick()
     -- Logger:Log("[LegendaryListButton] OnClick start")
 
     if self.clickCallback then
-        self.clickCallback(self)
+        self.clickCallback(self:GetElementData())
     end
 end
 

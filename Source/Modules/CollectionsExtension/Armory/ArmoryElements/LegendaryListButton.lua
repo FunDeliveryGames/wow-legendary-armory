@@ -16,7 +16,7 @@ local Config = API.Config
 ---@class (exact) LegendaryListButton : LegendaryListButtonXml
 ---@field isSelected boolean
 ---@field clickCallback fun(data: LegendaryData)
----@field GetElementData fun(): LegendaryData -- Added by WoW API as part of DataProvider logic
+---@field GetElementData fun(): LegendaryData -- Added by WoW API as part of DataProvider logic.
 LegendaryArmory_LegendaryListButtonMixin = {}
 
 ---@param self LegendaryListButton
@@ -36,14 +36,8 @@ function LegendaryArmory_LegendaryListButtonMixin:Init(data, clickCallback)
     end
 
     do
-        local item = Item:CreateFromItemID(data.itemCodeMain)
-        item:ContinueOnItemLoad(function()
-            local name = data.isItemSet
-                and C_Item.GetItemSetInfo(data.itemSetID)
-                or item:GetItemName()
-            self.Name:SetText(name)
-            self.Icon:SetTexture(item:GetItemIcon())
-        end)
+        self.Name:SetText(data.name)
+        self.Icon:SetTexture(data.icon)
     end
 
     self.clickCallback = clickCallback

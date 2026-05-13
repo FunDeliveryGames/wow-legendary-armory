@@ -36,6 +36,9 @@ function Bootstrap:OnPlayerLogin()
 
     API.AddonSettings:Init()
 
+    API:InitLegendaryData()
+    API:UpdateLegendaryData()
+
     -- Logger:Log("[LegendaryArmory Bootstrap] OnPlayerLogin finish")
 end
 

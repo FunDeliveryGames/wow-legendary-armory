@@ -19,33 +19,19 @@ local Config = API.Config
 LegendaryArmory_ArmoryFrameMixin = {}
 
 ---@param self ArmoryFrame
-function LegendaryArmory_ArmoryFrameMixin:UpdatePreview()
-    -- Logger:Log("[ArmoryFrame] Preview update")
-
-    local data = self.selectedLegendary
-    local item = Item:CreateFromItemID(data.itemCodeMain)
-
-    item:ContinueOnItemLoad(function()
-        local name = data.isItemSet and C_Item.GetItemSetInfo(data.itemSetID)
-            or item:GetItemName()
-        self.LegendaryPreview.Name:SetText(name)
-    end)
-end
-
----@param self ArmoryFrame
 function LegendaryArmory_ArmoryFrameMixin:Refresh()
     -- Logger:Log("[ArmoryFrame] Refresh")
 
     local newDataProvider = CreateDataProvider()
 
-    for _, data in ipairs(Config.Legendaries) do
+    for _, data in ipairs(API.Variables.legendariesData) do
         newDataProvider:Insert(data)
     end
 
     self.LegendariesList:SetDataProvider(newDataProvider)
     self.dataProvider = newDataProvider
 
-    self:SelectLegendary(self.selectedLegendary or Config.Legendaries[1])
+    self:SelectLegendary(self.selectedLegendary or API.Variables.legendariesData[1])
 end
 
 ---@param self ArmoryFrame
@@ -57,7 +43,7 @@ function LegendaryArmory_ArmoryFrameMixin:SelectLegendary(data)
     local oldLegendary = self.selectedLegendary or nil
 
     if oldLegendary then
-        if oldLegendary.itemCodeMain == data.itemCodeMain then
+        if oldLegendary.config.itemCodeMain == data.config.itemCodeMain then
             -- Logger:Log("[ArmoryFrame] The legendary is already selected.")
             return
         end
@@ -65,7 +51,7 @@ function LegendaryArmory_ArmoryFrameMixin:SelectLegendary(data)
         ---@type LegendaryListButton
         local oldButton = self.LegendariesList:FindFrameByPredicate(function(frame, elementData)
             ---@cast elementData LegendaryData
-            return elementData.itemCodeMain == oldLegendary.itemCodeMain
+            return elementData.config.itemCodeMain == oldLegendary.config.itemCodeMain
         end)
 
         if oldButton then
@@ -78,7 +64,7 @@ function LegendaryArmory_ArmoryFrameMixin:SelectLegendary(data)
     ---@type LegendaryListButton
     local newButton = self.LegendariesList:FindFrameByPredicate(function(frame, elementData)
         ---@cast elementData LegendaryData
-        return elementData.itemCodeMain == data.itemCodeMain
+        return elementData.config.itemCodeMain == data.config.itemCodeMain
     end)
 
     if newButton then
@@ -86,7 +72,7 @@ function LegendaryArmory_ArmoryFrameMixin:SelectLegendary(data)
     end
 
     self.selectedLegendary = data
-    self:UpdatePreview()
+    self.LegendaryPreview:Refresh()
 end
 
 ---@param self ArmoryFrame
@@ -144,5 +130,5 @@ end
 ---@field LegendariesList Frame
 ---@field ScrollBar EventFrame
 ---@field RightInset Frame
----@field LegendaryPreview Frame
+---@field LegendaryPreview PreviewBaseFrame
 --#endregion

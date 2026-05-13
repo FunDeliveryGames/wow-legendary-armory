@@ -20,9 +20,9 @@ LegendaryArmory_LegendaryDisplayFrameMixin = {}
 function LegendaryArmory_LegendaryDisplayFrameMixin:DisplayModel(selectedItemCode)
     Logger:Log("[LegendaryDisplayFrame] Update to display: %d", selectedItemCode)
 
-    ---@type number,LegendaryData
-    local _, data = FindInTableIf(Config.Legendaries, function(legendaryData)
-        ---@cast legendaryData LegendaryData
+    ---@type number,LegendaryConfig
+    local _, data = FindInTableIf(Config.LEGENDARIES, function(legendaryData)
+        ---@cast legendaryData LegendaryConfig
         return selectedItemCode == legendaryData.itemCodeMain
     end)
 

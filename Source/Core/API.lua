@@ -11,3 +11,54 @@ local addonName, AddonTbl = ...
 ---@field CollectionsExtension CollectionsExtension
 local LA_API = {}
 AddonTbl.LA_API = LA_API
+
+--- Init Legendaries runtime data.
+function LA_API:InitLegendaryData()
+    -- self.Logger:Log("[API] Initing Legendaries data...")
+
+    ---@type LegendaryData[]
+    local legendariesData = {}
+
+    for _, legendaryConfig in ipairs(self.Config.LEGENDARIES) do
+        --- Shared table containing runtime Delve data.
+        ---@class (exact) LegendaryData
+        ---@field config LegendaryConfig [LegendaryConfig](lua://LegendaryConfig) table associated with the Legendary.
+        ---@field name string Localized name of the Legendary or its set.
+        ---@field icon number Item icon ID.
+        ---@field isOwned boolean Whether this Legendary is owned on the player's account.
+        ---@field isUnlockedByCharacter boolean Whether this Legendary is owned by the specific character.
+        local data = {
+            config = legendaryConfig,
+            name = "UNKNOWN",
+            icon = 0,
+            isOwned = false,
+            isUnlockedByCharacter = false
+        }
+
+        table.insert(legendariesData, data)
+    end
+
+    self.Variables.legendariesData = legendariesData
+end
+
+--- Iterate through all Legendaries and update their runtime data.
+function LA_API:UpdateLegendaryData()
+    -- self.Logger:Log("[API] Start updating Legendaries data...")
+
+    for _, legendaryData in ipairs(self.Variables.legendariesData) do
+        local _, _, _, completed, month, day, year,
+        _, _, _, _, _, wasEarnedByMe, earnedBy, _ = GetAchievementInfo(legendaryData.config.achievement)
+
+        legendaryData.isOwned = completed
+        legendaryData.isUnlockedByCharacter = wasEarnedByMe
+
+        local item = Item:CreateFromItemID(legendaryData.config.itemCodeMain)
+        item:ContinueOnItemLoad(function()
+            legendaryData.name = legendaryData.config.isItemSet and C_Item.GetItemSetInfo(legendaryData.config.itemSetID)
+                or item:GetItemName()
+            legendaryData.icon = item:GetItemIcon()
+        end)
+    end
+
+    -- self.Logger:Log("[API] Finished updating Legendaries data")
+end

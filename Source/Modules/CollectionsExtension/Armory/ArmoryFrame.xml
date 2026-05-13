@@ -51,34 +51,13 @@
 				</Anchors>
 			</Frame>
 
-			<Frame parentKey="LegendaryPreview">
+			<Frame parentKey="LegendaryPreview" inherits="LegendaryArmory_PreviewBaseFrameTemplate">
 				<Anchors>
 					<Anchor point="TOPLEFT" relativeKey="$parent.RightInset" relativePoint="TOPLEFT"
 						x="3" y="-3" />
 					<Anchor point="BOTTOMRIGHT" relativeKey="$parent.RightInset"
 						relativePoint="BOTTOMRIGHT" x="-3" y="3" />
 				</Anchors>
-				<Layers>
-					<Layer level="BACKGROUND">
-						<Texture name="Background"
-							file="Interface\PetBattles\MountJournal-BG" setAllPoints="true">
-							<TexCoords left="0" right="0.78515625" top="0" bottom="1" />
-						</Texture>
-					</Layer>
-					<Layer level="OVERLAY">
-						<FontString parentKey="Name" inherits="GameFontNormalHuge"
-							justifyH="CENTER" maxLines="2">
-							<Size x="200" y="50" />
-							<Anchors>
-								<Anchor point="TOP" y="-10" />
-							</Anchors>
-						</FontString>
-					</Layer>
-				</Layers>
-				<Frames>
-					<Frame parentKey="ShadowOverlay" inherits="ShadowOverlayTemplate"
-						useParentLevel="true" setAllPoints="true" />
-				</Frames>
 			</Frame>
 		</Frames>
 		<Scripts>

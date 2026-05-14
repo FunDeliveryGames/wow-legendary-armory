@@ -36,10 +36,14 @@ API.Lockit = Lockit
 
 -- #region DEFAULT LOCKIT (enUS)
 
+-- Armory window
+Lockit.UI_ARMORY_PREVIEW_OWNED_SEQUENCE = format("%s %s", _G["CATALOG_SHOP_PRODUCT_OWNED"], "|A:common-icon-checkmark:20:20|a")
+Lockit.UI_ARMORY_PREVIEW_DATE_SEQUENCE = "Date: %s"
+
 -- Compartment (these are shown hovering over the addon in the corresponding dropdown menu)
 
 Lockit.UI_COMPARTMENT_DESCRIPTION_LEFT_CLICK = "|cnGREEN_FONT_COLOR:Left Click|r to show information window."
-Lockit.UI_COMPARTMENT_DESCRIPTION_RIGHT_CLICK = "|cnGREEN_FONT_COLOR:Right Click|r to access Addon Options."
+Lockit.UI_COMPARTMENT_DESCRIPTION_RIGHT_CLICK = "|cnGREEN_FONT_COLOR:Right Click|r to access AddOn Options."
 
 -- Settings
 

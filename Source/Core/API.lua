@@ -27,12 +27,14 @@ function LA_API:InitLegendaryData()
         ---@field icon number Item icon ID.
         ---@field isOwned boolean Whether this Legendary is owned on the player's account.
         ---@field isUnlockedByCharacter boolean Whether this Legendary is owned by the specific character.
+        ---@field completionDate string Formatted date when the Legendary has been obtained.
         local data = {
             config = legendaryConfig,
             name = "UNKNOWN",
             icon = 0,
             isOwned = false,
-            isUnlockedByCharacter = false
+            isUnlockedByCharacter = false,
+            completionDate = "UNKNOWN"
         }
 
         table.insert(legendariesData, data)
@@ -51,6 +53,8 @@ function LA_API:UpdateLegendaryData()
 
         legendaryData.isOwned = completed
         legendaryData.isUnlockedByCharacter = wasEarnedByMe
+
+        legendaryData.completionDate = string.format("%d/%d/%d", day, month, year)
 
         local item = Item:CreateFromItemID(legendaryData.config.itemCodeMain)
         item:ContinueOnItemLoad(function()

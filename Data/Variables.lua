@@ -13,6 +13,6 @@ local Variables = {
     legendariesData = {},
     tomTomAvailable = false,
     mpeAvailable = false,
-    isPTR = (select(4, GetBuildInfo())) >= 120007
+    isPTR = (select(4, GetBuildInfo())) >= 120100
 }
 API.Variables = Variables

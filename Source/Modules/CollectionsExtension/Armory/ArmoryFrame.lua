@@ -72,7 +72,7 @@ function LegendaryArmory_ArmoryFrameMixin:SelectLegendary(data)
     end
 
     self.selectedLegendary = data
-    self.LegendaryPreview:Refresh()
+    self.LegendaryPreview:Refresh(data)
 end
 
 ---@param self ArmoryFrame
@@ -130,5 +130,5 @@ end
 ---@field LegendariesList Frame
 ---@field ScrollBar EventFrame
 ---@field RightInset Frame
----@field LegendaryPreview PreviewBaseFrame
+---@field LegendaryPreview PreviewFrame
 --#endregion

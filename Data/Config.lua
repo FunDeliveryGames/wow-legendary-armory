@@ -25,6 +25,15 @@ Config.DEFAULT_CHARACTER_DATA = {
 }
 --#endregion
 
+---@class (exact) GuideStepConfig
+---@field kind GuideStepKind
+---@field action GuideStepAction?
+---@field questID number?
+---@field itemCode number?
+---@field requiredAmount number?
+---@field factionID number?
+---@field rank number?
+
 ---@class (exact) LegendaryConfig
 ---@field expansion number
 ---@field isItemSet boolean? Whether the legendary is a part of a set. Used to display the set name and display Off Hand items.
@@ -34,7 +43,7 @@ Config.DEFAULT_CHARACTER_DATA = {
 ---@field appearanceIDMain number Used to display a model for the Legendary. Can be found in Wago [ItemAppearance DB](https://wago.tools/db2/ItemAppearance) using DisplayID from WoWHead.
 ---@field appearanceIDOff number?
 ---@field achievement number
----@field frameTemplate string
+---@field guideSteps GuideStepConfig[]
 
 ---@type LegendaryConfig[]
 Config.LEGENDARIES = {
@@ -73,8 +82,7 @@ Config.LEGENDARIES = {
         expansion = LE_EXPANSION_BURNING_CRUSADE,
         itemCodeMain = 34334,
         appearanceIDMain = 8925,
-        achievement = 725,
-        frameTemplate = "LegendaryArmory_PreviewThoridalTemplate"
+        achievement = 725
     },
     -- Val'anyr, Hammer of Ancient Kings
     {
@@ -88,7 +96,48 @@ Config.LEGENDARIES = {
         expansion = LE_EXPANSION_WRATH_OF_THE_LICH_KING,
         itemCodeMain = 49623,
         appearanceIDMain = 12136,
-        achievement = 4623
+        achievement = 4623,
+        guideSteps = {
+            -- {
+            --     kind = API.Definitions.GuideStepKind.reputation,
+            --     factionID = 1156,
+            --     rank = 5
+            -- },
+            {
+                kind = API.Definitions.GuideStepKind.quest,
+                action = API.Definitions.GuideStepAction.startQuest,
+                questID = 24545
+            },
+            {
+                kind = API.Definitions.GuideStepKind.loot,
+                action = API.Definitions.GuideStepAction.obtainItem,
+                itemCode = 49908,
+                requiredAmount = 25
+            },
+            {
+                kind = API.Definitions.GuideStepKind.loot,
+                action = API.Definitions.GuideStepAction.lootDrop,
+                itemCode = 49869,
+                requiredAmount = 1
+            },
+            {
+                kind = API.Definitions.GuideStepKind.loot,
+                action = API.Definitions.GuideStepAction.lootDrop,
+                itemCode = 50226,
+                requiredAmount = 1
+            },
+            {
+                kind = API.Definitions.GuideStepKind.loot,
+                action = API.Definitions.GuideStepAction.lootDrop,
+                itemCode = 50231,
+                requiredAmount = 1
+            },
+            {
+                kind = API.Definitions.GuideStepKind.quest,
+                action = API.Definitions.GuideStepAction.completeQuest,
+                questID = 24545
+            }
+        }
     },
     -- Dragonwrath, Tarecgosa's Rest
     {

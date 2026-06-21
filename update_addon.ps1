@@ -104,9 +104,9 @@ $ignoreFiles += $yamlFileName
 $sourceDir = Get-Location
 $targetDirs = @()
 $targetDirs += Join-Path $addonsFolderRetail $packageAs
-# $targetDirs += Join-Path $addonsFolderPtr $packageAs
-# $targetDirs += Join-Path $addonsFolderXptr $packageAs
-# $targetDirs += Join-Path $addonsFolderBeta $packageAs
+$targetDirs += Join-Path $addonsFolderPtr $packageAs
+$targetDirs += Join-Path $addonsFolderXptr $packageAs
+$targetDirs += Join-Path $addonsFolderBeta $packageAs
 
 foreach ($targetPath in $targetDirs) {
     if (Test-Path $targetPath) {

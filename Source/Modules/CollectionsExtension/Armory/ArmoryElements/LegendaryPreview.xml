@@ -1,8 +1,8 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:schemaLocation="http://www.blizzard.com/wow/ui/ https://raw.githubusercontent.com/Gethe/wow-ui-source/live/Interface/AddOns/Blizzard_SharedXML/UI.xsd">
-    <Frame name="LegendaryArmory_PreviewBaseFrameTemplate"
-        mixin="LegendaryArmory_PreviewBaseFrameMixin" virtual="true">
+    <Frame name="LegendaryArmory_PreviewFrameTemplate"
+        mixin="LegendaryArmory_PreviewFrameMixin" virtual="true">
         <Layers>
             <Layer level="BACKGROUND">
                 <Texture name="Background"
@@ -117,7 +117,7 @@
                     </Layer>
                 </Layers>
                 <Frames>
-                    <DressUpModel parentKey="Model" mixin="ItemModelBaseMixin">
+                    <DressUpModel parentKey="ModelMain" mixin="ItemModelBaseMixin">
                         <Anchors>
                             <Anchor point="CENTER" />
                         </Anchors>
@@ -131,14 +131,37 @@
                 </Anchors>
                 <Layers>
                     <Layer level="OVERLAY">
-                        <FontString parentKey="TestKey" inherits="GameFontNormal" text="NOT owned">
-                            <Size x="300" y="50" />
+                        <FontString parentKey="HeaderLabel" inherits="GameFontHighlightLarge"
+                            text="GUIDE:">
+                            <Size y="30" />
                             <Anchors>
-                                <Anchor point="CENTER" />
+                                <Anchor point="TOPLEFT" relativeKey="$parent"
+                                    relativePoint="TOPLEFT" />
+                                <Anchor point="TOPRIGHT" relativeKey="$parent"
+                                    relativePoint="TOPRIGHT" />
                             </Anchors>
                         </FontString>
                     </Layer>
                 </Layers>
+                <Frames>
+                    <Frame parentKey="StepsList" inherits="WowScrollBoxList" frameStrata="HIGH">
+                        <Anchors>
+                            <Anchor point="TOPLEFT" relativeKey="$parent.HeaderLabel"
+                                relativePoint="BOTTOMLEFT" />
+                            <Anchor point="BOTTOMRIGHT" relativeKey="$parent"
+                                relativePoint="BOTTOMRIGHT" />
+                        </Anchors>
+                    </Frame>
+
+                    <EventFrame parentKey="ScrollBar" inherits="MinimalScrollBar" frameStrata="HIGH">
+                        <Anchors>
+                            <Anchor point="TOPLEFT" relativeKey="$parent.StepsList"
+                                relativePoint="TOPRIGHT" x="-10" y="0" />
+                            <Anchor point="BOTTOMLEFT" relativeKey="$parent.StepsList"
+                                relativePoint="BOTTOMRIGHT" x="-10" y="0" />
+                        </Anchors>
+                    </EventFrame>
+                </Frames>
             </Frame>
         </Frames>
         <Scripts>

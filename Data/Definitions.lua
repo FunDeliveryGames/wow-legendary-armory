@@ -87,3 +87,25 @@ Definitions.WaypointTrackingType = {
 Definitions.Events = {
     SETTING_CHANGE = "LegendaryArmory.SettingChange", -- Whenever any addon setting is changed.
 }
+
+---@class (exact) GuideStepKind
+---@field quest number
+---@field loot number
+---@field reputation number
+Definitions.GuideStepKind = {
+    quest = 1,
+    loot = 2,
+    reputation = 3
+}
+
+---@class (exact) GuideStepAction
+---@field startQuest number
+---@field completeQuest number
+---@field lootDrop number
+---@field obtainItem number
+Definitions.GuideStepAction = {
+    startQuest = 1,
+    completeQuest = 2,
+    lootDrop = 3,
+    obtainItem = 4
+}

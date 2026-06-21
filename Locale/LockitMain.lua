@@ -37,8 +37,14 @@ API.Lockit = Lockit
 -- #region DEFAULT LOCKIT (enUS)
 
 -- Armory window
-Lockit.UI_ARMORY_PREVIEW_OWNED_SEQUENCE = format("%s %s", _G["CATALOG_SHOP_PRODUCT_OWNED"], "|A:common-icon-checkmark:20:20|a")
-Lockit.UI_ARMORY_PREVIEW_DATE_SEQUENCE = "Date: %s"
+Lockit.UI_ARMORY_PREVIEW_OWNED_DATE_SEQUENCE = "Date: %s"
+Lockit.UI_ARMORY_PREVIEW_GUIDE_HEADER = "How to Get:"
+
+Lockit.UI_ARMORY_PREVIEW_GUIDE_QUEST_START_TITLE = "Start the quest %s" -- %s: a Quest title
+Lockit.UI_ARMORY_PREVIEW_GUIDE_QUEST_COMPLETE_TITLE = "Complete the quest %s" -- %s: a Quest title
+Lockit.UI_ARMORY_PREVIEW_GUIDE_LOOT_TITLE = "Loot %s (%d/%d)" -- %s: an item name; %d - counter current/total.
+Lockit.UI_ARMORY_PREVIEW_GUIDE_OBTAIN_TITLE = "Obtain %s (%d/%d)" -- %s: an item name; %d - counter current/total.
+Lockit.UI_ARMORY_PREVIEW_GUIDE_REPUTATION_TITLE = "Be %s with %s" -- 1st %s: Rank name (Friendly, etc.); 2nd %s: Faction name
 
 -- Compartment (these are shown hovering over the addon in the corresponding dropdown menu)
 

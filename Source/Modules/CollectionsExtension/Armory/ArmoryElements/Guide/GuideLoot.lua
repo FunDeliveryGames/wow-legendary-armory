@@ -33,9 +33,18 @@ end
 ---@param itemCode number
 ---@param action GuideStepAction
 ---@param required number
-function LegendaryArmory_GuideLootFrameMixin:Init(itemCode, action, required)
+function LegendaryArmory_GuideLootFrameMixin:Init(itemCode, action, required, indentLevel)
     -- Logger:Log("[GuideLootFrame] SetQuest")
     local currentAmount = C_Item.GetItemCount(itemCode, true)
+
+    local baseIndent = 15
+    local hasIndent = indentLevel ~= nil
+    if hasIndent then
+        local xOffset = baseIndent * indentLevel
+        self.Title:ClearAllPoints()
+        self.Title:SetPoint("LEFT", xOffset, 0)
+        -- self.Title:SetWidth(self.Title:GetWidth() - xOffset) -- Maybe not needed
+    end
     do
         local item = Item:CreateFromItemID(itemCode)
         item:ContinueOnItemLoad(function()
@@ -43,7 +52,12 @@ function LegendaryArmory_GuideLootFrameMixin:Init(itemCode, action, required)
             local locale = action == API.Definitions.GuideStepAction.lootDrop
                 and Lockit.UI_ARMORY_PREVIEW_GUIDE_LOOT_TITLE
                 or Lockit.UI_ARMORY_PREVIEW_GUIDE_OBTAIN_TITLE
-            self.Title:SetText(string.format(locale, name, currentAmount, required))
+
+            local text = string.format(locale, name, currentAmount, required)
+            if hasIndent then
+                text = string.format(" - %s", text)
+            end
+            self.Title:SetText(text)
         end)
     end
 

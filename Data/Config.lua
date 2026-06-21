@@ -33,6 +33,7 @@ Config.DEFAULT_CHARACTER_DATA = {
 ---@field requiredAmount number?
 ---@field factionID number?
 ---@field rank number?
+---@field indentLevel number?
 
 ---@class (exact) LegendaryConfig
 ---@field expansion number
@@ -105,37 +106,36 @@ Config.LEGENDARIES = {
             -- },
             {
                 kind = API.Definitions.GuideStepKind.quest,
-                action = API.Definitions.GuideStepAction.startQuest,
+                action = API.Definitions.GuideStepAction.completeQuest,
                 questID = 24545
             },
             {
                 kind = API.Definitions.GuideStepKind.loot,
                 action = API.Definitions.GuideStepAction.obtainItem,
                 itemCode = 49908,
-                requiredAmount = 25
+                requiredAmount = 25,
+                indentLevel = 1
             },
             {
                 kind = API.Definitions.GuideStepKind.loot,
                 action = API.Definitions.GuideStepAction.lootDrop,
                 itemCode = 49869,
-                requiredAmount = 1
+                requiredAmount = 1,
+                indentLevel = 1
             },
             {
                 kind = API.Definitions.GuideStepKind.loot,
                 action = API.Definitions.GuideStepAction.lootDrop,
                 itemCode = 50226,
-                requiredAmount = 1
+                requiredAmount = 1,
+                indentLevel = 1
             },
             {
                 kind = API.Definitions.GuideStepKind.loot,
                 action = API.Definitions.GuideStepAction.lootDrop,
                 itemCode = 50231,
-                requiredAmount = 1
-            },
-            {
-                kind = API.Definitions.GuideStepKind.quest,
-                action = API.Definitions.GuideStepAction.completeQuest,
-                questID = 24545
+                requiredAmount = 1,
+                indentLevel = 1
             }
         }
     },

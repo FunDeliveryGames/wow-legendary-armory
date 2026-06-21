@@ -121,7 +121,7 @@ function LegendaryArmory_PreviewFrameMixin:OnLoad()
                     ---@param frame GuideLootFrame
                     ---@param data GuideStepConfig
                     local function GuideLootInitializer(frame, data)
-                        frame:Init(data.itemCode, data.action, data.requiredAmount)
+                        frame:Init(data.itemCode, data.action, data.requiredAmount, data.indentLevel)
                     end
 
                     factory("LegendaryArmory_GuideLootFrameTemplate", GuideLootInitializer)

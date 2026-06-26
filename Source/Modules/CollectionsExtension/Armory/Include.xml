@@ -6,10 +6,8 @@
 	<Include file="ArmoryElements\LegendaryPreview.xml" />
 	<Script file="ArmoryElements\LegendaryPreview.lua" />
 
-	<Include file="ArmoryElements\Guide\GuideLoot.xml" />
-	<Script file="ArmoryElements\Guide\GuideLoot.lua" />
-	<Include file="ArmoryElements\Guide\GuideQuest.xml" />
-	<Script file="ArmoryElements\Guide\GuideQuest.lua" />
+	<Include file="ArmoryElements\Guide\GuideStepFrame.xml" />
+	<Script file="ArmoryElements\Guide\GuideStepFrame.lua" />
 
 	<Include file="ArmoryFrame.xml" />
 	<Script file="ArmoryFrame.lua" />

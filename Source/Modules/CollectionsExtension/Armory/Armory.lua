@@ -48,10 +48,32 @@ function Armory:CreateArmoryFrame(CollectionsJournal)
     self.Frame = frame
 end
 
+-- Some quests are different for Alliance and Horde. By default, Config is set for Alliance. This function override all questIDs to if the character is Horde.
+---@param self Armory
+function Armory:OverrideFactionQuests()
+    -- Logger:Log("[Armory] Checking faction")
+    local faction = UnitFactionGroup("player")
+
+    if faction and faction == "Horde" then
+        -- Logger:Log("Horde detected")
+        -- Dragonwrath
+        do
+            local guide = Config.LEGENDARIES[7].guideSteps
+            guide[1].questID = 29452
+            guide[2].questID = 29129
+            guide[#guide - 1].questID = 29308
+            guide[#guide].questID = 29309
+        end
+    end
+end
+
 --- Initialize Armory.
 ---@param self Armory
 ---@param CollectionsJournal Frame
 function Armory:Init(CollectionsJournal)
+    -- Logger:Log("[Armory] Init!")
+    self:OverrideFactionQuests()
+
     do
         self:CreateArmoryTabButton(CollectionsJournal)
     end

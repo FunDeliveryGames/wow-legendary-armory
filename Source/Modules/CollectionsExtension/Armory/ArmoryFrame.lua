@@ -22,14 +22,14 @@ LegendaryArmory_ArmoryFrameMixin = {}
 function LegendaryArmory_ArmoryFrameMixin:Refresh()
     -- Logger:Log("[ArmoryFrame] Refresh")
 
-    local newDataProvider = CreateDataProvider()
+    local dataProvider = CreateDataProvider()
 
     for _, data in ipairs(API.Variables.legendariesData) do
-        newDataProvider:Insert(data)
+        dataProvider:Insert(data)
     end
 
-    self.LegendariesList:SetDataProvider(newDataProvider)
-    self.dataProvider = newDataProvider
+    self.LegendariesList:SetDataProvider(dataProvider)
+    self.dataProvider = dataProvider
 
     self:SelectLegendary(self.selectedLegendary or API.Variables.legendariesData[1])
 end
@@ -37,7 +37,7 @@ end
 ---@param self ArmoryFrame
 ---@param data LegendaryData
 function LegendaryArmory_ArmoryFrameMixin:SelectLegendary(data)
-    -- Logger:Log("[ArmoryFrame] Select: %d", data.itemCodeMain)
+    -- Logger:Log("[ArmoryFrame] Select: %d", data.config.itemCodeMain)
 
     ---@type LegendaryData
     local oldLegendary = self.selectedLegendary or nil

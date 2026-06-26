@@ -63,7 +63,7 @@ end
 ---@param self PreviewFrame
 ---@param data LegendaryData
 function LegendaryArmory_PreviewFrameMixin:DisplayGuide(data)
-    -- Logger:Log("[PreviewFrame] DisplayGuide")
+    Logger:Log("[PreviewFrame] DisplayGuide")
     self.OwnedPanel:Hide()
 
     local panel = self.GuidePanel
@@ -75,7 +75,6 @@ function LegendaryArmory_PreviewFrameMixin:DisplayGuide(data)
         dataProvider:Insert(guideStep)
     end
 
-    panel.StepsList:Show()
     panel.StepsList:SetDataProvider(dataProvider)
 end
 
@@ -92,45 +91,24 @@ function LegendaryArmory_PreviewFrameMixin:OnLoad()
         local panel = self.GuidePanel
         panel.HeaderLabel:SetText(Lockit.UI_ARMORY_PREVIEW_GUIDE_HEADER)
 
-        -- local indent = 10 -- TBD for CreateScrollBoxListTreeListView
-        local topPadding = 0
-        local bottomPadding = 0
+        local topPadding = 5
+        local bottomPadding = 20
         local leftPadding = 10
         local rightPadding = 25
         local vertSpacing = 5
         local view = CreateScrollBoxListLinearView(topPadding, bottomPadding,
             leftPadding, rightPadding, vertSpacing)
 
-        view:SetElementFactory(
-        ---@param factory any
-        ---@param elementData GuideStepConfig
-            function(factory, elementData)
-                local stepKind = elementData.kind
-
-                if stepKind == API.Definitions.GuideStepKind.quest then
-                    --- Setup Guide Quest.
-                    ---@param frame GuideQuestFrame
-                    ---@param data GuideStepConfig
-                    local function GuideQuestInitializer(frame, data)
-                        frame:Init(data.questID, data.action)
-                    end
-
-                    factory("LegendaryArmory_GuideQuestFrameTemplate", GuideQuestInitializer)
-                elseif stepKind == API.Definitions.GuideStepKind.loot then
-                    --- Setup Guide loot item.
-                    ---@param frame GuideLootFrame
-                    ---@param data GuideStepConfig
-                    local function GuideLootInitializer(frame, data)
-                        frame:Init(data.itemCode, data.action, data.requiredAmount, data.indentLevel)
-                    end
-
-                    factory("LegendaryArmory_GuideLootFrameTemplate", GuideLootInitializer)
-                else
-                    Logger:Log("[PreviewFrame] Steps Factory: unknown elementData `%s`", stepKind)
-                    factory("Frame")
-                end
+        view:SetElementInitializer(
+            "LegendaryArmory_GuideStepFrameTemplate",
+            ---@param frame GuideStepFrame
+            ---@param elementData GuideStepConfig
+            function(frame, elementData)
+                frame:Init(elementData)
             end
         )
+
+        view:SetElementExtent(40)
 
         ScrollUtil.InitScrollBoxListWithScrollBar(panel.StepsList, panel.ScrollBar, view)
     end

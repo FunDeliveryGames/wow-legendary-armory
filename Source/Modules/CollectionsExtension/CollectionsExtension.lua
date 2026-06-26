@@ -79,13 +79,6 @@ function CollectionsExtension:Init()
         PanelTemplates_SetNumTabs(CollectionsJournal, COLLECTIONS_TABS_COUNT)
     end
 
-    -- Remove if unused.
-    -- CollectionsJournal:HookScript("OnShow",
-    --     function()
-    --         CollectionsExtension:OnPostShow()
-    --     end
-    -- )
-
     hooksecurefunc("CollectionsJournal_UpdateSelectedTab",
         function(frame)
             CollectionsExtension:OnUpdateSelectedTab(frame)

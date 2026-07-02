@@ -156,15 +156,7 @@ Config.LEGENDARIES = {
         itemCodeMain = 34334,
         appearanceIDMain = 8925,
         achievement = 725,
-        guideFrame = "LegendaryArmory_GuideFrameThoridalTemplate",
-        guideSteps = {
-            {
-                kind = API.Definitions.GuideStepKind.loot,
-                action = API.Definitions.GuideStepAction.lootDrop,
-                itemCode = 34334,
-                requiredAmount = 1
-            }
-        }
+        guideFrame = "LegendaryArmory_GuideFrameThoridalTemplate"
     },
     -- Val'anyr, Hammer of Ancient Kings
     {
@@ -454,14 +446,7 @@ Config.LEGENDARIES = {
         itemCodeMain = 186414,
         appearanceIDMain = 43276,
         achievement = 15191,
-        guideSteps = {
-            {
-                kind = API.Definitions.GuideStepKind.loot,
-                action = API.Definitions.GuideStepAction.lootDrop,
-                itemCode = 186414,
-                requiredAmount = 1
-            }
-        }
+        guideFrame = "LegendaryArmory_GuideFrameRaeshalareTemplate"
     },
     -- Nasz'uro, the Unbound Legacy
     {
@@ -707,7 +692,12 @@ Config.LEGENDARIES = {
 Config.BOSS_ENCOUNTER_INFO = {
     -- Kil'jaeden (Sunwell Plateau)
     [1596] = {
-        instanceID = 580, -- https://warcraft.wiki.gg/wiki/InstanceID
+        instanceID = 580,
         encounterIndex = 6
+    },
+    -- Sylvanas (Sanctum of Domination)
+    [2441] = {
+        instanceID = 2450,
+        encounterIndex = 10
     }
 }

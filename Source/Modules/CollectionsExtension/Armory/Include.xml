@@ -9,6 +9,8 @@
 	<Script file="ArmoryElements\Guide\GuideFrameBase.lua" />
 	<Include file="ArmoryElements\Guide\GuideFrameThoridal.xml" />
 	<Script file="ArmoryElements\Guide\GuideFrameThoridal.lua" />
+	<Include file="ArmoryElements\Guide\GuideFrameRaeshalare.xml" />
+	<Script file="ArmoryElements\Guide\GuideFrameRaeshalare.lua" />
 	<Include file="ArmoryElements\Guide\GuideStepFrame.xml" />
 	<Script file="ArmoryElements\Guide\GuideStepFrame.lua" />
 

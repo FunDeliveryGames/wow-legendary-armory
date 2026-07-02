@@ -131,7 +131,7 @@
                 </Anchors>
                 <Layers>
                     <Layer level="OVERLAY">
-                        <FontString parentKey="HeaderLabel" inherits="GameFontHighlightLarge"
+                        <FontString parentKey="HeaderLabel" inherits="GameFontHighlightMedium"
                             text="GUIDE:">
                             <Size y="30" />
                             <Anchors>
@@ -167,7 +167,7 @@
         <Scripts>
             <OnLoad method="OnLoad" />
             <OnShow method="OnShow" />
-            <!-- <OnHide method="OnHide" /> -->
+            <OnHide method="OnHide" />
             <!-- <OnEvent method="OnEvent" /> -->
         </Scripts>
     </Frame>

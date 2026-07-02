@@ -66,3 +66,20 @@ function LA_API:UpdateLegendaryData()
 
     -- self.Logger:Log("[API] Finished updating Legendaries data")
 end
+
+--- Check the lock out info for a boss
+---@param bossInfo BossEncounterInfo
+---@return boolean isKilled Whether the boss locked out or not
+function LA_API:IsBossKilled(bossInfo)
+    for i = 1, GetNumSavedInstances(), 1 do
+        local name, lockoutId, reset, difficultyId, locked, extended, instanceIDMostSig, isRaid, maxPlayers, difficultyName, numEncounters, encounterProgress, extendDisabled, instanceId =
+            GetSavedInstanceInfo(i)
+
+        -- LA_API.Logger:Log("Checking boss `%d` in %s", encounterIndex, name)
+        if instanceId == bossInfo.instanceID then
+            return locked and select(3, GetSavedInstanceEncounterInfo(i, bossInfo.encounterIndex)) or false
+        end
+    end
+
+    return false
+end

@@ -44,6 +44,7 @@ Config.DEFAULT_CHARACTER_DATA = {
 ---@field appearanceIDMain number Used to display a model for the Legendary. Can be found in Wago [ItemAppearance DB](https://wago.tools/db2/ItemAppearance) using DisplayID from WoWHead.
 ---@field appearanceIDOff number?
 ---@field achievement number
+---@field guideFrame string?
 ---@field guideSteps GuideStepConfig[]
 
 ---@type LegendaryConfig[]
@@ -155,6 +156,7 @@ Config.LEGENDARIES = {
         itemCodeMain = 34334,
         appearanceIDMain = 8925,
         achievement = 725,
+        guideFrame = "LegendaryArmory_GuideFrameThoridalTemplate",
         guideSteps = {
             {
                 kind = API.Definitions.GuideStepKind.loot,
@@ -692,5 +694,20 @@ Config.LEGENDARIES = {
                 questID = 77193
             }
         }
+    }
+}
+
+---@class (exact) BossEncounterInfo
+---@field instanceID number https://warcraft.wiki.gg/wiki/InstanceID
+---@field encounterIndex number Index of the boss encounter in the instance (from 1)
+
+--- Table with data required to retrieve bosses info
+-- Indexes: https://warcraft.wiki.gg/wiki/JournalEncounterID
+---@type table<number, BossEncounterInfo>
+Config.BOSS_ENCOUNTER_INFO = {
+    -- Kil'jaeden (Sunwell Plateau)
+    [1596] = {
+        instanceID = 580, -- https://warcraft.wiki.gg/wiki/InstanceID
+        encounterIndex = 6
     }
 }

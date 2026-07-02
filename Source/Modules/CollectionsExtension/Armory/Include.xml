@@ -6,6 +6,9 @@
 	<Include file="ArmoryElements\LegendaryPreview.xml" />
 	<Script file="ArmoryElements\LegendaryPreview.lua" />
 
+	<Script file="ArmoryElements\Guide\GuideFrameBase.lua" />
+	<Include file="ArmoryElements\Guide\GuideFrameThoridal.xml" />
+	<Script file="ArmoryElements\Guide\GuideFrameThoridal.lua" />
 	<Include file="ArmoryElements\Guide\GuideStepFrame.xml" />
 	<Script file="ArmoryElements\Guide\GuideStepFrame.lua" />
 

@@ -103,9 +103,11 @@ Definitions.GuideStepKind = {
 ---@field completeQuest number
 ---@field lootDrop number
 ---@field obtainItem number
+---@field reachLevel number
 Definitions.GuideStepAction = {
     startQuest = 1,
     completeQuest = 2,
     lootDrop = 3,
-    obtainItem = 4
+    obtainItem = 4,
+    reachLevel = 5
 }

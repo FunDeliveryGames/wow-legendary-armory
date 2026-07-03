@@ -123,6 +123,13 @@ Lockit.CONFIG_QUEST_77193_TITLE = "The Power of Temptation"
 Lockit.UI_GUIDE_WEEKLY_STATUS_KILLED = "|cnNORMAL_FONT_COLOR:This week:|r |A:common-icon-checkmark:15:15|a |cnDIM_GREEN_FONT_COLOR:Killed|r"
 Lockit.UI_GUIDE_WEEKLY_STATUS_NOT_KILLED = "|cnNORMAL_FONT_COLOR:This week:|r |A:QuestLegendary:15:15|a |cnWARNING_FONT_COLOR:NOT Killed|r"
 
+-- Azzinoth
+Lockit.UI_GUIDE_AZZINOTH_TITLE = "Illidan\nStormrage"
+Lockit.UI_GUIDE_AZZINOTH_LOCATION = "|cnNORMAL_FONT_COLOR:Location:|r Shadowmoon Valley (Outland)"
+Lockit.UI_GUIDE_AZZINOTH_INSTANCE = "|cnNORMAL_FONT_COLOR:Raid:|r Black Temple"
+Lockit.UI_GUIDE_AZZINOTH_DROP_CHANCE = "|cnNORMAL_FONT_COLOR:Drop chance:|r approx. 5%"
+Lockit.UI_GUIDE_AZZINOTH_DROP_DETAILS = "2 pieces set. Independent drop."
+
 -- Thoridal
 Lockit.UI_GUIDE_THORIDAL_TITLE = "Kil'jaeden\nThe Deceiver"
 Lockit.UI_GUIDE_THORIDAL_LOCATION = "|cnNORMAL_FONT_COLOR:Location:|r Isle of Quel'Danas (old, teleport from Shattrath)"

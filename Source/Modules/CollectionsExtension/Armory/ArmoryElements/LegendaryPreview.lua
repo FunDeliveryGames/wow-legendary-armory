@@ -21,7 +21,7 @@ LegendaryArmory_PreviewFrameMixin = {}
 
 ---@param self PreviewFrame
 function LegendaryArmory_PreviewFrameMixin:OnLoad()
-    Logger:Log("[PreviewFrame] OnLoad start")
+    -- Logger:Log("[PreviewFrame] OnLoad start")
 
     self.GuideFrames = {}
 
@@ -77,7 +77,7 @@ end
 ---@param self PreviewFrame
 ---@param data LegendaryData
 function LegendaryArmory_PreviewFrameMixin:Refresh(data)
-    Logger:Log("[PreviewFrame] Refresh")
+    -- Logger:Log("[PreviewFrame] Refresh")
 
     self.Name:SetText(data.name)
 
@@ -120,7 +120,7 @@ end
 ---@param self PreviewFrame
 ---@param data LegendaryData
 function LegendaryArmory_PreviewFrameMixin:DisplayGuide(data)
-    Logger:Log("[PreviewFrame] DisplayGuide")
+    -- Logger:Log("[PreviewFrame] DisplayGuide")
 
     local panel = self.GuidePanel
     panel:Show()

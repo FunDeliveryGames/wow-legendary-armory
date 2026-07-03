@@ -77,6 +77,12 @@ function LegendaryArmory_CustomActionWidgetMixin:DisableInteraction()
 end
 
 ---@param self CustomActionWidget
+---@param desaturated boolean
+function LegendaryArmory_CustomActionWidgetMixin:SetDesaturated(desaturated)
+    self.Icon:SetDesaturated(desaturated)
+end
+
+---@param self CustomActionWidget
 ---@param text string|integer|number
 function LegendaryArmory_CustomActionWidgetMixin:SetLabelText(text)
     if text then

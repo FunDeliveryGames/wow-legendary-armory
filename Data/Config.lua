@@ -54,6 +54,7 @@ Config.LEGENDARIES = {
     -- {
     --     achievement = 425
     -- },
+
     -- Sulfuras, Hand of Ragnaros
     {
         expansion = LE_EXPANSION_CLASSIC,
@@ -135,20 +136,7 @@ Config.LEGENDARIES = {
         appearanceIDMain = 8460,
         appearanceIDOff = 8461,
         achievement = 426,
-        guideSteps = {
-            {
-                kind = API.Definitions.GuideStepKind.loot,
-                action = API.Definitions.GuideStepAction.lootDrop,
-                itemCode = 32837,
-                requiredAmount = 1
-            },
-            {
-                kind = API.Definitions.GuideStepKind.loot,
-                action = API.Definitions.GuideStepAction.lootDrop,
-                itemCode = 32838,
-                requiredAmount = 1
-            }
-        }
+        guideFrame = "LegendaryArmory_GuideFrameAzzinothTemplate"
     },
     -- Thori'dal, the Stars' Fury
     {
@@ -686,8 +674,8 @@ Config.LEGENDARIES = {
 ---@field instanceID number https://warcraft.wiki.gg/wiki/InstanceID
 ---@field encounterIndex number Index of the boss encounter in the instance (from 1)
 
---- Table with data required to retrieve bosses info
--- Indexes: https://warcraft.wiki.gg/wiki/JournalEncounterID
+--- Table with data required to retrieve bosses info.
+--- Indexes: https://warcraft.wiki.gg/wiki/JournalEncounterID
 ---@type table<number, BossEncounterInfo>
 Config.BOSS_ENCOUNTER_INFO = {
     -- Kil'jaeden (Sunwell Plateau)
@@ -699,5 +687,10 @@ Config.BOSS_ENCOUNTER_INFO = {
     [2441] = {
         instanceID = 2450,
         encounterIndex = 10
+    },
+    -- Illidan (Black Temple)
+    [1590] = {
+        instanceID = 564,
+        encounterIndex = 9
     }
 }

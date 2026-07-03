@@ -1,0 +1,179 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.blizzard.com/wow/ui/ https://raw.githubusercontent.com/Gethe/wow-ui-source/live/Interface/AddOns/Blizzard_SharedXML/UI.xsd">
+    <Frame name="LegendaryArmory_GuideFrameAzzinothTemplate"
+        mixin="LegendaryArmory_GuideFrameAzzinothMixin" virtual="true">
+        <Frames>
+            <Frame parentKey="BossPoster">
+                <Size x="160" y="225" />
+                <Anchors>
+                    <Anchor point="TOPLEFT" x="10" />
+                </Anchors>
+                <Layers>
+                    <Layer level="BACKGROUND">
+                        <Texture parentKey="Background" atlas="adventureguide-pane-small"
+                            useAtlasSize="true">
+                        </Texture>
+                    </Layer>
+                    <Layer level="OVERLAY">
+                        <FontString parentKey="Header" inherits="QuestFont_Huge"
+                            justifyH="CENTER">
+                            <Size y="40" />
+                            <Anchors>
+                                <Anchor point="TOP" y="-15" />
+                            </Anchors>
+                            <Color color="PARCHMENTLARGE_MATERIAL_TEXT_COLOR" />
+                        </FontString>
+                        <Texture parentKey="Art" file="interface/icons/achievement_boss_illidan">
+                            <Anchors>
+                                <Anchor point="TOP" relativePoint="BOTTOM"
+                                    relativeKey="$parent.Header" y="-8" />
+                            </Anchors>
+                            <TexCoords left="0.1" right="0.9" top="0.1" bottom="0.9" />
+                        </Texture>
+                        <Texture atlas="loottoast-itemborder-orange">
+                            <Anchors>
+                                <Anchor point="TOPLEFT" relativeKey="$parent.Art" x="-10" y="10" />
+                                <Anchor point="BOTTOMRIGHT" relativeKey="$parent.Art" x="10" y="-10" />
+                            </Anchors>
+                        </Texture>
+                        <FontString parentKey="Text" inherits="QuestFont_Super_Huge"
+                            justifyH="CENTER" maxLines="2">
+                            <Size y="60" />
+                            <Anchors>
+                                <Anchor point="TOP" relativePoint="BOTTOM"
+                                    relativeKey="$parent.Art" y="-17" />
+                            </Anchors>
+                            <Color color="PARCHMENT_MATERIAL_TITLETEXT_COLOR" />
+                        </FontString>
+                    </Layer>
+                </Layers>
+            </Frame>
+            <Frame parentKey="BossInfo">
+                <Size x="210" y="120" />
+                <Anchors>
+                    <Anchor point="TOPLEFT" relativePoint="TOPRIGHT"
+                        relativeKey="$parent.BossPoster" x="15" y="-15" />
+                </Anchors>
+                <Layers>
+                    <Layer level="OVERLAY">
+                        <FontString parentKey="Location" inherits="GameFontHighlight"
+                            justifyH="LEFT" maxLines="2">
+                            <Size x="210" y="30" />
+                            <Anchors>
+                                <Anchor point="TOP" />
+                            </Anchors>
+                        </FontString>
+                        <FontString parentKey="Instance" inherits="GameFontHighlight"
+                            justifyH="LEFT" maxLines="2">
+                            <Size x="210" y="30" />
+                            <Anchors>
+                                <Anchor point="TOP" relativeKey="$parent.Location"
+                                    relativePoint="BOTTOM" />
+                            </Anchors>
+                        </FontString>
+                        <FontString parentKey="DropChance" inherits="GameFontHighlight"
+                            justifyH="LEFT" maxLines="2">
+                            <Size x="210" y="30" />
+                            <Anchors>
+                                <Anchor point="TOP" relativeKey="$parent.Instance"
+                                    relativePoint="BOTTOM" />
+                            </Anchors>
+                        </FontString>
+                        <FontString parentKey="KillStatus" inherits="GameFontHighlight"
+                            justifyH="LEFT" maxLines="2">
+                            <Size x="210" y="30" />
+                            <Anchors>
+                                <Anchor point="TOP" relativeKey="$parent.DropChance"
+                                    relativePoint="BOTTOM" />
+                            </Anchors>
+                        </FontString>
+                    </Layer>
+                </Layers>
+            </Frame>
+            <Frame parentKey="DropDetails">
+                <Size x="210" y="250" />
+                <Anchors>
+                    <Anchor point="TOP" relativePoint="BOTTOM"
+                        relativeKey="$parent.BossInfo" />
+                </Anchors>
+                <Layers>
+                    <Layer level="OVERLAY">
+                        <FontString parentKey="Text" inherits="GameFontHighlight"
+                            justifyH="LEFT" maxLines="2">
+                            <Size x="210" y="30" />
+                            <Anchors>
+                                <Anchor point="TOP" />
+                            </Anchors>
+                        </FontString>
+                    </Layer>
+                </Layers>
+                <Frames>
+                    <Frame parentKey="MainHand"
+                        inherits="LegendaryArmory_CustomActionWidgetTemplate">
+                        <Size x="30" y="30" />
+                        <KeyValues>
+                            <KeyValue key="iconSizeX" value="28" type="number" />
+                            <KeyValue key="iconSizeY" value="28" type="number" />
+                            <KeyValue key="displayLabel" value="true" type="boolean" />
+                            <KeyValue key="labelRelPoint" value="RIGHT" type="string" />
+                            <KeyValue key="labelOffsetX" value="10" type="number" />
+                            <KeyValue key="fontOverride" value="GameFontHighlight" type="string" />
+                            <KeyValue key="tooltipAnchor" value="ANCHOR_RIGHT" type="string" />
+                        </KeyValues>
+                        <Anchors>
+                            <Anchor point="TOPLEFT" relativeKey="$parent.Text"
+                                relativePoint="BOTTOMLEFT" y="5" />
+                        </Anchors>
+                        <Layers>
+                            <Layer level="ARTWORK" textureSubLevel="-1">
+                                <Texture parentKey="IconBorder"
+                                    file="Interface\Common\WhiteIconFrame">
+                                    <Anchors>
+                                        <Anchor point="TOPLEFT" relativePoint="TOPLEFT"
+                                            relativeKey="$parent.Icon" />
+                                        <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT"
+                                            relativeKey="$parent.Icon" />
+                                    </Anchors>
+                                </Texture>
+                            </Layer>
+                        </Layers>
+                    </Frame>
+                    <Frame parentKey="OffHand"
+                        inherits="LegendaryArmory_CustomActionWidgetTemplate">
+                        <Size x="30" y="30" />
+                        <KeyValues>
+                            <KeyValue key="iconSizeX" value="28" type="number" />
+                            <KeyValue key="iconSizeY" value="28" type="number" />
+                            <KeyValue key="displayLabel" value="true" type="boolean" />
+                            <KeyValue key="labelRelPoint" value="RIGHT" type="string" />
+                            <KeyValue key="labelOffsetX" value="10" type="number" />
+                            <KeyValue key="fontOverride" value="GameFontHighlight" type="string" />
+                            <KeyValue key="tooltipAnchor" value="ANCHOR_RIGHT" type="string" />
+                        </KeyValues>
+                        <Anchors>
+                            <Anchor point="TOPLEFT" relativeKey="$parent.MainHand"
+                                relativePoint="BOTTOMLEFT" />
+                        </Anchors>
+                        <Layers>
+                            <Layer level="ARTWORK" textureSubLevel="-1">
+                                <Texture parentKey="IconBorder"
+                                    file="Interface\Common\WhiteIconFrame">
+                                    <Anchors>
+                                        <Anchor point="TOPLEFT" relativePoint="TOPLEFT"
+                                            relativeKey="$parent.Icon" />
+                                        <Anchor point="BOTTOMRIGHT" relativePoint="BOTTOMRIGHT"
+                                            relativeKey="$parent.Icon" />
+                                    </Anchors>
+                                </Texture>
+                            </Layer>
+                        </Layers>
+                    </Frame>
+                </Frames>
+            </Frame>
+        </Frames>
+        <Scripts>
+            <OnShow method="OnShow" />
+        </Scripts>
+    </Frame>
+</Ui>

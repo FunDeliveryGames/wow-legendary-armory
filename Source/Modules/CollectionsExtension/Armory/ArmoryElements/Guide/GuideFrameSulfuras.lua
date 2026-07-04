@@ -12,13 +12,34 @@ local Lockit = API.Lockit
 
 --#region Constants
 
-local ITEM_CODE_EYE = 17204
-local ITEM_CODE_HAMMER = 17193
-
-local REQUIRED_EYE = 1
-local REQUIRED_HAMMER = 1
-
 local RAGNAROS_ENCOUNTER_ID = 1528
+
+local ITEM_CODE_EYE = 17204
+local REQUIRED_EYE = 1
+
+local ITEM_CODE_HAMMER = 17193
+local ITEM_CODE_PLANS = 18592
+
+local ITEM_CODE_INGOT = 17203
+local REQUIRED_INGOT = 8
+
+local ITEM_CODE_DARK_BAR = 11371
+local REQUIRED_DARK_BAR = 20
+
+local ITEM_CODE_ARCANITE_BAR = 12360
+local REQUIRED_ARCANITE_BAR = 50
+
+local ITEM_CODE_ESSENCE = 7078
+local REQUIRED_ESSENCE = 25
+
+local ITEM_CODE_BLOOD = 11382
+local REQUIRED_BLOOD = 10
+
+local ITEM_CODE_LAVA = 17011
+local REQUIRED_LAVA = 10
+
+local ITEM_CODE_FIERY = 17010
+local REQUIRED_FIERY = 10
 
 local CHECKMARK_ICON = "|A:common-icon-checkmark:15:15|a"
 local CROSS_ICON = "|A:common-icon-redx:15:15|a"
@@ -44,31 +65,6 @@ function LegendaryArmory_GuideFrameSulfurasMixin:Init()
     self:InitStage2()
 
     self.Stage2:Show()
-
-    -- do
-    --     local panel = self.DropDetails
-    --     panel.Text:SetText(Lockit.UI_GUIDE_AZZINOTH_DROP_DETAILS)
-
-
-    --     do
-    --         local code = ITEM_CODE_HAMMER
-    --         panel.OffHand:SetFrameInfo(API.Definitions.CodeType.Item, code)
-    --         local item = Item:CreateFromItemID(code)
-    --         item:ContinueOnItemLoad(function()
-    --             local hasItem = C_Item.GetItemCount(code, true) > 0
-    --             local icon = hasItem and CHECKMARK_ICON or CROSS_ICON
-    --             local text = string.format("%s %s", icon, _G[item:GetInventoryTypeName()])
-    --             panel.OffHand:SetLabelText(text)
-    --             panel.OffHand:SetDesaturated(not hasItem)
-    --         end)
-
-    --         if colorData then
-    --             panel.OffHand.IconBorder:SetVertexColor(colorData.r, colorData.g, colorData.b)
-    --         else
-    --             panel.OffHand.IconBorder:Hide()
-    --         end
-    --     end
-    -- end
 end
 
 ---@param self GuideFrameSulfuras
@@ -77,9 +73,9 @@ function LegendaryArmory_GuideFrameSulfurasMixin:InitStage1()
 
     do
         ---@type CustomActionWidget
-        local eyeFrame = stageFrame.StageTarget.Eye
+        local widget = stageFrame.StageTarget.Eye
         local code = ITEM_CODE_EYE
-        eyeFrame:SetFrameInfo(API.Definitions.CodeType.Item, code)
+        widget:SetFrameInfo(API.Definitions.CodeType.Item, code)
 
         local item = Item:CreateFromItemID(code)
         item:ContinueOnItemLoad(function()
@@ -90,9 +86,9 @@ function LegendaryArmory_GuideFrameSulfurasMixin:InitStage1()
                 icon,
                 string.format(Lockit.UI_ARMORY_PREVIEW_GUIDE_LOOT_TITLE, item:GetItemName(), current, reguired)
             )
-            eyeFrame:SetLabelText(text)
-            eyeFrame:SetDesaturated(not collected)
-            eyeFrame:DisplayBorderForQuality(item:GetItemQualityColor())
+            widget:SetLabelText(text)
+            widget:SetDesaturated(not collected)
+            widget:DisplayBorderForQuality(item:GetItemQualityColor())
         end)
     end
 
@@ -116,24 +112,163 @@ function LegendaryArmory_GuideFrameSulfurasMixin:InitStage2()
 
     do
         ---@type CustomActionWidget
-        local hammerFrame = stageFrame.StageTarget.Hammer
+        local widget = stageFrame.StageTarget.Hammer
         local code = ITEM_CODE_HAMMER
-        hammerFrame:SetFrameInfo(API.Definitions.CodeType.Item, code)
+        widget:SetFrameInfo(API.Definitions.CodeType.Item, code)
 
         local item = Item:CreateFromItemID(code)
         item:ContinueOnItemLoad(function()
-            local current, reguired = C_Item.GetItemCount(code, true), REQUIRED_HAMMER
-            local collected = current >= reguired
+            local current = C_Item.GetItemCount(code, true, false, true, true)
+            local collected = current > 0
             local icon = collected and CHECKMARK_ICON or CROSS_ICON
             local text = string.format("%s %s",
                 icon,
-                string.format(Lockit.UI_ARMORY_PREVIEW_GUIDE_OBTAIN_TITLE, item:GetItemName(), current, reguired)
-            )
-            hammerFrame:SetLabelText(text)
-            hammerFrame:SetDesaturated(not collected)
-            hammerFrame:DisplayBorderForQuality(item:GetItemQualityColor())
+                string.format(Lockit.UI_GUIDE_SULFURAS_OBTAIN_LABEL, item:GetItemName()))
+            widget:SetLabelText(text)
+            widget:SetDesaturated(not collected)
+            widget:DisplayBorderForQuality(item:GetItemQualityColor())
         end)
     end
+
+    stageFrame.CraftMode.Title:SetText(Lockit.UI_GUIDE_SULFURAS_CRAFT_TITLE)
+    stageFrame.CraftMode.NoteText:SetText(Lockit.UI_GUIDE_SULFURAS_CRAFT_NOTE)
+
+    do
+        ---@type CustomActionWidget
+        local widget = stageFrame.CraftMode.Plans
+        local code = ITEM_CODE_PLANS
+        widget:SetFrameInfo(API.Definitions.CodeType.Item, code)
+
+        local item = Item:CreateFromItemID(code)
+        item:ContinueOnItemLoad(function()
+            widget:DisplayBorderForQuality(item:GetItemQualityColor())
+        end)
+    end
+
+    do
+        ---@type CustomActionWidget
+        local widget = stageFrame.CraftMode.Ingot
+        local code = ITEM_CODE_INGOT
+        widget:SetFrameInfo(API.Definitions.CodeType.Item, code)
+
+        local item = Item:CreateFromItemID(code)
+        item:ContinueOnItemLoad(function()
+            local current, required = C_Item.GetItemCount(code, true, false, true, true), REQUIRED_INGOT
+            local collected = current >= required
+            local text = string.format("%d/%d", current, required)
+            widget:SetLabelText(text)
+            widget:SetDesaturated(not collected)
+            widget:DisplayBorderForQuality(item:GetItemQualityColor())
+
+            stageFrame.CraftMode.InfoText:SetText(string.format(Lockit.UI_GUIDE_SULFURAS_CRAFT_INFO,
+                item:GetItemName(), REQUIRED_INGOT + 1))
+        end)
+    end
+
+    do
+        ---@type CustomActionWidget
+        local widget = stageFrame.CraftMode.DarkBar
+        local code = ITEM_CODE_DARK_BAR
+        widget:SetFrameInfo(API.Definitions.CodeType.Item, code)
+
+        local item = Item:CreateFromItemID(code)
+        item:ContinueOnItemLoad(function()
+            local current, required = C_Item.GetItemCount(code, true, false, true, true), REQUIRED_DARK_BAR
+            local collected = current >= required
+            local text = string.format("%d/%d", current, required)
+            widget:SetLabelText(text)
+            widget:SetDesaturated(not collected)
+            widget:DisplayBorderForQuality(item:GetItemQualityColor())
+        end)
+    end
+
+    do
+        ---@type CustomActionWidget
+        local widget = stageFrame.CraftMode.ArcaniteBar
+        local code = ITEM_CODE_ARCANITE_BAR
+        widget:SetFrameInfo(API.Definitions.CodeType.Item, code)
+
+        local item = Item:CreateFromItemID(code)
+        item:ContinueOnItemLoad(function()
+            local current, required = C_Item.GetItemCount(code, true, false, true, true), REQUIRED_ARCANITE_BAR
+            local collected = current >= required
+            local text = string.format("%d/%d", current, required)
+            widget:SetLabelText(text)
+            widget:SetDesaturated(not collected)
+            widget:DisplayBorderForQuality(item:GetItemQualityColor())
+        end)
+    end
+
+    do
+        ---@type CustomActionWidget
+        local widget = stageFrame.CraftMode.Blood
+        local code = ITEM_CODE_BLOOD
+        widget:SetFrameInfo(API.Definitions.CodeType.Item, code)
+
+        local item = Item:CreateFromItemID(code)
+        item:ContinueOnItemLoad(function()
+            local current, required = C_Item.GetItemCount(code, true, false, true, true), REQUIRED_BLOOD
+            local collected = current >= required
+            local text = string.format("%d/%d", current, required)
+            widget:SetLabelText(text)
+            widget:SetDesaturated(not collected)
+            widget:DisplayBorderForQuality(item:GetItemQualityColor())
+        end)
+    end
+
+    do
+        ---@type CustomActionWidget
+        local widget = stageFrame.CraftMode.Essence
+        local code = ITEM_CODE_ESSENCE
+        widget:SetFrameInfo(API.Definitions.CodeType.Item, code)
+
+        local item = Item:CreateFromItemID(code)
+        item:ContinueOnItemLoad(function()
+            local current, required = C_Item.GetItemCount(code, true, false, true, true), REQUIRED_ESSENCE
+            local collected = current >= required
+            local text = string.format("%d/%d", current, required)
+            widget:SetLabelText(text)
+            widget:SetDesaturated(not collected)
+            widget:DisplayBorderForQuality(item:GetItemQualityColor())
+        end)
+    end
+
+    do
+        ---@type CustomActionWidget
+        local widget = stageFrame.CraftMode.Lava
+        local code = ITEM_CODE_LAVA
+        widget:SetFrameInfo(API.Definitions.CodeType.Item, code)
+
+        local item = Item:CreateFromItemID(code)
+        item:ContinueOnItemLoad(function()
+            local current, required = C_Item.GetItemCount(code, true, false, true, true), REQUIRED_LAVA
+            local collected = current >= required
+            local text = string.format("%d/%d", current, required)
+            widget:SetLabelText(text)
+            widget:SetDesaturated(not collected)
+            widget:DisplayBorderForQuality(item:GetItemQualityColor())
+        end)
+    end
+
+    do
+        ---@type CustomActionWidget
+        local widget = stageFrame.CraftMode.Fiery
+        local code = ITEM_CODE_FIERY
+        widget:SetFrameInfo(API.Definitions.CodeType.Item, code)
+
+        local item = Item:CreateFromItemID(code)
+        item:ContinueOnItemLoad(function()
+            local current, required = C_Item.GetItemCount(code, true, false, true, true), REQUIRED_FIERY
+            local collected = current >= required
+            local text = string.format("%d/%d", current, required)
+            widget:SetLabelText(text)
+            widget:SetDesaturated(not collected)
+            widget:DisplayBorderForQuality(item:GetItemQualityColor())
+        end)
+    end
+
+    stageFrame.BuyMode.OrLabel:SetText(Lockit.UI_GUIDE_SULFURAS_BUY_LABEL)
+    stageFrame.BuyMode.Title:SetText(Lockit.UI_GUIDE_SULFURAS_BUY_TITLE)
 end
 
 ---@param self GuideFrameSulfuras

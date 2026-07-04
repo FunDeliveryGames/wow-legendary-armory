@@ -79,8 +79,8 @@
             </Layer>
             <Layer level="OVERLAY" textureSubLevel="1">
                 <FontString parentKey="Name" inherits="GameFontNormalHuge"
-                    justifyH="CENTER" maxLines="2">
-                    <Size x="300" y="50" />
+                    justifyH="CENTER" maxLines="1" mixin="AutoScalingFontStringMixin">
+                    <Size y="50" />
                     <Anchors>
                         <Anchor point="TOPLEFT" relativeKey="$parent" relativePoint="TOPLEFT"
                             y="-10" />

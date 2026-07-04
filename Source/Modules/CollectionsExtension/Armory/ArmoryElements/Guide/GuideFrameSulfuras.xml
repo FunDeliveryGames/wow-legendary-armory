@@ -129,7 +129,7 @@
             <Frame parentKey="Stage2" setAllPoints="true" hidden="true">
                 <Frames>
                     <Frame parentKey="StageTarget" inherits="GlowBoxTemplate">
-                        <Size x="270" y="60" />
+                        <Size x="235" y="60" />
                         <Anchors>
                             <Anchor point="TOP" y="-5" />
                         </Anchors>
@@ -156,49 +156,232 @@
                     </Frame>
 
                     <Frame parentKey="CraftMode" inherits="InsetFrameTemplate3">
-                        <Size x="370" y="140" />
+                        <Size x="394" y="180" />
                         <Anchors>
                             <Anchor point="TOP" relativeKey="$parent.StageTarget"
                                 relativePoint="BOTTOM" y="-20" />
                         </Anchors>
                         <Layers>
                             <Layer level="OVERLAY" textureSubLevel="1">
-                                <FontString parentKey="Title" inherits="GameFontHighlightLarge"
+                                <FontString parentKey="Title" inherits="GameFontNormalLarge"
                                     justifyH="CENTER" maxLines="2">
                                     <Size y="30" />
                                     <Anchors>
-                                        <Anchor point="TOP" />
+                                        <Anchor point="TOPLEFT" y="-5" />
+                                        <Anchor point="TOPRIGHT" y="-5" />
+                                    </Anchors>
+                                </FontString>
+                                <FontString parentKey="InfoText" inherits="GameFontHighlight"
+                                    justifyH="CENTER" justifyV="MIDDLE" maxLines="3" spacing="3">
+                                    <Size y="50" />
+                                    <Anchors>
+                                        <Anchor point="BOTTOMLEFT" y="5" />
+                                        <Anchor point="BOTTOMRIGHT" y="5" />
+                                    </Anchors>
+                                </FontString>
+                                <FontString parentKey="NoteText" inherits="GameFontHighlight"
+                                    maxLines="1"
+                                    justifyH="LEFT" justifyV="MIDDLE"
+                                    mixin="AutoScalingFontStringMixin">
+                                    <Size y="25" />
+                                    <Anchors>
+                                        <Anchor point="TOPLEFT" relativePoint="BOTTOMLEFT" />
+                                        <Anchor point="TOPRIGHT" relativePoint="BOTTOMRIGHT" />
                                     </Anchors>
                                 </FontString>
                             </Layer>
                         </Layers>
                         <Frames>
+                            <Frame parentKey="Ingot"
+                                inherits="LegendaryArmory_CustomActionWidgetTemplate">
+                                <Size x="60" y="60" />
+                                <KeyValues>
+                                    <KeyValue key="iconSizeX" value="58" type="number" />
+                                    <KeyValue key="iconSizeY" value="58" type="number" />
+                                    <KeyValue key="displayLabel" value="true" type="boolean" />
+                                    <KeyValue key="labelRelPoint" value="RIGHT" type="string" />
+                                    <KeyValue key="labelOffsetX" value="3" type="number" />
+                                    <KeyValue key="fontOverride" value="GameFontHighlight"
+                                        type="string" />
+                                    <KeyValue key="tooltipAnchor" value="ANCHOR_TOP" type="string" />
+                                </KeyValues>
+                                <Anchors>
+                                    <Anchor point="LEFT" x="7" y="10" />
+                                </Anchors>
+                            </Frame>
 
+                            <Frame parentKey="DarkBar"
+                                inherits="LegendaryArmory_CustomActionWidgetTemplate">
+                                <Size x="25" y="25" />
+                                <KeyValues>
+                                    <KeyValue key="iconSizeX" value="23" type="number" />
+                                    <KeyValue key="iconSizeY" value="23" type="number" />
+                                    <KeyValue key="displayLabel" value="true" type="boolean" />
+                                    <KeyValue key="labelRelPoint" value="RIGHT" type="string" />
+                                    <KeyValue key="labelOffsetX" value="3" type="number" />
+                                    <KeyValue key="fontOverride" value="GameFontHighlight"
+                                        type="string" />
+                                    <KeyValue key="tooltipAnchor" value="ANCHOR_TOP" type="string" />
+                                </KeyValues>
+                                <Anchors>
+                                    <Anchor point="TOPLEFT" relativeKey="$parent.Ingot"
+                                        relativePoint="TOPRIGHT" x="35" />
+                                </Anchors>
+                            </Frame>
+
+                            <Frame parentKey="ArcaniteBar"
+                                inherits="LegendaryArmory_CustomActionWidgetTemplate">
+                                <Size x="25" y="25" />
+                                <KeyValues>
+                                    <KeyValue key="iconSizeX" value="23" type="number" />
+                                    <KeyValue key="iconSizeY" value="23" type="number" />
+                                    <KeyValue key="displayLabel" value="true" type="boolean" />
+                                    <KeyValue key="labelRelPoint" value="RIGHT" type="string" />
+                                    <KeyValue key="labelOffsetX" value="3" type="number" />
+                                    <KeyValue key="fontOverride" value="GameFontHighlight"
+                                        type="string" />
+                                    <KeyValue key="tooltipAnchor" value="ANCHOR_TOP" type="string" />
+                                </KeyValues>
+                                <Anchors>
+                                    <Anchor point="LEFT" relativeKey="$parent.DarkBar"
+                                        relativePoint="RIGHT" x="35" />
+                                </Anchors>
+                            </Frame>
+
+                            <Frame parentKey="Blood"
+                                inherits="LegendaryArmory_CustomActionWidgetTemplate">
+                                <Size x="25" y="25" />
+                                <KeyValues>
+                                    <KeyValue key="iconSizeX" value="23" type="number" />
+                                    <KeyValue key="iconSizeY" value="23" type="number" />
+                                    <KeyValue key="displayLabel" value="true" type="boolean" />
+                                    <KeyValue key="labelRelPoint" value="RIGHT" type="string" />
+                                    <KeyValue key="labelOffsetX" value="3" type="number" />
+                                    <KeyValue key="fontOverride" value="GameFontHighlight"
+                                        type="string" />
+                                    <KeyValue key="tooltipAnchor" value="ANCHOR_TOP" type="string" />
+                                </KeyValues>
+                                <Anchors>
+                                    <Anchor point="LEFT" relativeKey="$parent.ArcaniteBar"
+                                        relativePoint="RIGHT" x="35" />
+                                </Anchors>
+                            </Frame>
+
+                            <Frame parentKey="Essence"
+                                inherits="LegendaryArmory_CustomActionWidgetTemplate">
+                                <Size x="25" y="25" />
+                                <KeyValues>
+                                    <KeyValue key="iconSizeX" value="23" type="number" />
+                                    <KeyValue key="iconSizeY" value="23" type="number" />
+                                    <KeyValue key="displayLabel" value="true" type="boolean" />
+                                    <KeyValue key="labelRelPoint" value="RIGHT" type="string" />
+                                    <KeyValue key="labelOffsetX" value="3" type="number" />
+                                    <KeyValue key="fontOverride" value="GameFontHighlight"
+                                        type="string" />
+                                    <KeyValue key="tooltipAnchor" value="ANCHOR_TOP" type="string" />
+                                </KeyValues>
+                                <Anchors>
+                                    <Anchor point="BOTTOMLEFT" relativeKey="$parent.Ingot"
+                                        relativePoint="BOTTOMRIGHT" x="35" />
+                                </Anchors>
+                            </Frame>
+
+                            <Frame parentKey="Lava"
+                                inherits="LegendaryArmory_CustomActionWidgetTemplate">
+                                <Size x="25" y="25" />
+                                <KeyValues>
+                                    <KeyValue key="iconSizeX" value="23" type="number" />
+                                    <KeyValue key="iconSizeY" value="23" type="number" />
+                                    <KeyValue key="displayLabel" value="true" type="boolean" />
+                                    <KeyValue key="labelRelPoint" value="RIGHT" type="string" />
+                                    <KeyValue key="labelOffsetX" value="3" type="number" />
+                                    <KeyValue key="fontOverride" value="GameFontHighlight"
+                                        type="string" />
+                                    <KeyValue key="tooltipAnchor" value="ANCHOR_TOP" type="string" />
+                                </KeyValues>
+                                <Anchors>
+                                    <Anchor point="LEFT" relativeKey="$parent.Essence"
+                                        relativePoint="RIGHT" x="35" />
+                                </Anchors>
+                            </Frame>
+
+                            <Frame parentKey="Fiery"
+                                inherits="LegendaryArmory_CustomActionWidgetTemplate">
+                                <Size x="25" y="25" />
+                                <KeyValues>
+                                    <KeyValue key="iconSizeX" value="23" type="number" />
+                                    <KeyValue key="iconSizeY" value="23" type="number" />
+                                    <KeyValue key="displayLabel" value="true" type="boolean" />
+                                    <KeyValue key="labelRelPoint" value="RIGHT" type="string" />
+                                    <KeyValue key="labelOffsetX" value="3" type="number" />
+                                    <KeyValue key="fontOverride" value="GameFontHighlight"
+                                        type="string" />
+                                    <KeyValue key="tooltipAnchor" value="ANCHOR_TOP" type="string" />
+                                </KeyValues>
+                                <Anchors>
+                                    <Anchor point="LEFT" relativeKey="$parent.Lava"
+                                        relativePoint="RIGHT" x="35" />
+                                </Anchors>
+                            </Frame>
+
+                            <Frame parentKey="Plans"
+                                inherits="LegendaryArmory_CustomActionWidgetTemplate">
+                                <Size x="80" y="80" />
+                                <KeyValues>
+                                    <KeyValue key="iconSizeX" value="78" type="number" />
+                                    <KeyValue key="iconSizeY" value="78" type="number" />
+                                    <KeyValue key="displayLabel" value="false" type="boolean" />
+                                    <KeyValue key="tooltipAnchor" value="ANCHOR_TOP" type="string" />
+                                </KeyValues>
+                                <Anchors>
+                                    <Anchor point="TOPRIGHT" relativeKey="$parent.Title"
+                                        relativePoint="BOTTOMRIGHT" x="-7" y="-5" />
+                                </Anchors>
+                            </Frame>
+
+                            <Frame>
+                                <Size x="1" y="1" />
+                                <Anchors>
+                                    <Anchor point="RIGHT" relativeKey="$parent.Plans"
+                                        relativePoint="LEFT" x="-10" y="0" />
+                                </Anchors>
+                                <Layers>
+                                    <Layer level="OVERLAY">
+                                        <Texture atlas="common-icon-forwardarrow">
+                                            <Size x="25" y="25" />
+                                            <Anchors>
+                                                <Anchor point="CENTER" />
+                                            </Anchors>
+                                        </Texture>
+                                    </Layer>
+                                </Layers>
+                            </Frame>
                         </Frames>
                     </Frame>
 
-                    <Frame parentKey="BuyMode">
-                        <Size x="350" y="100" />
+                    <Frame parentKey="BuyMode" inherits="InsetFrameTemplate3">
+                        <Size x="394" y="40" />
                         <Anchors>
-                            <Anchor point="TOP" relativeKey="$parent.CraftMode"
-                                relativePoint="BOTTOM" y="-20" />
+                            <Anchor point="BOTTOM" y="20" />
                         </Anchors>
                         <Layers>
                             <Layer level="OVERLAY" textureSubLevel="1">
-                                <FontString parentKey="Text" inherits="GameFontHighlightLarge"
+                                <FontString parentKey="OrLabel" inherits="GameFontHighlightLarge"
                                     justifyH="CENTER" maxLines="2">
                                     <Size y="30" />
                                     <Anchors>
-                                        <Anchor point="TOP" />
+                                        <Anchor point="BOTTOM" relativePoint="TOP" />
+                                    </Anchors>
+                                </FontString>
+                                <FontString parentKey="Title" inherits="GameFontHighlight"
+                                    justifyH="CENTER" justifyV="MIDDLE" maxLines="2">
+                                    <Size y="30" />
+                                    <Anchors>
+                                        <Anchor point="CENTER" />
                                     </Anchors>
                                 </FontString>
                             </Layer>
                         </Layers>
-                        <Scripts>
-                            <OnLoad>
-                                self.Text:SetText("BUY")
-                            </OnLoad>
-                        </Scripts>
                     </Frame>
                 </Frames>
             </Frame>

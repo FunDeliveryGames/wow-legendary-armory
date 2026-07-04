@@ -128,6 +128,12 @@ Lockit.UI_GUIDE_SULFURAS_TITLE = "Ragnaros"
 Lockit.UI_GUIDE_SULFURAS_LOCATION = "|cnNORMAL_FONT_COLOR:Location:|r Burning Steppes / Searing Gorge (Eastern Kingdoms)"
 Lockit.UI_GUIDE_SULFURAS_INSTANCE = "|cnNORMAL_FONT_COLOR:Raid:|r Molten Core"
 Lockit.UI_GUIDE_SULFURAS_EYE_DROP_CHANCE = "|cnNORMAL_FONT_COLOR:Drop chance:|r approx. 4%"
+Lockit.UI_GUIDE_SULFURAS_OBTAIN_LABEL = "Obtain %s"
+Lockit.UI_GUIDE_SULFURAS_CRAFT_TITLE = "How to Craft"
+Lockit.UI_GUIDE_SULFURAS_CRAFT_INFO = "To get the recipe, +1 |cnIQ4:%s|r is required (|cnNORMAL_FONT_COLOR:%d in total|r).\n|cnNORMAL_FONT_COLOR:Note:|r The hammer is tradeable so any Blacksmith with the recipe learned can craft it."
+Lockit.UI_GUIDE_SULFURAS_CRAFT_NOTE = " * The counters include reagents in |cnNORMAL_FONT_COLOR:Bags|r, |cnNORMAL_FONT_COLOR:Bank|r, and |cnNORMAL_FONT_COLOR:Warband Bank|r."
+Lockit.UI_GUIDE_SULFURAS_BUY_TITLE = "Buy the hammer on |cnNORMAL_FONT_COLOR:the Auction House|r"
+Lockit.UI_GUIDE_SULFURAS_BUY_LABEL = "OR"
 
 -- Azzinoth
 Lockit.UI_GUIDE_AZZINOTH_TITLE = "Illidan\nStormrage"

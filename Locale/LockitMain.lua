@@ -128,12 +128,14 @@ Lockit.UI_GUIDE_SULFURAS_TITLE = "Ragnaros"
 Lockit.UI_GUIDE_SULFURAS_LOCATION = "|cnNORMAL_FONT_COLOR:Location:|r Burning Steppes / Searing Gorge (Eastern Kingdoms)"
 Lockit.UI_GUIDE_SULFURAS_INSTANCE = "|cnNORMAL_FONT_COLOR:Raid:|r Molten Core"
 Lockit.UI_GUIDE_SULFURAS_EYE_DROP_CHANCE = "|cnNORMAL_FONT_COLOR:Drop chance:|r approx. 4%"
-Lockit.UI_GUIDE_SULFURAS_OBTAIN_LABEL = "Obtain %s"
-Lockit.UI_GUIDE_SULFURAS_CRAFT_TITLE = "How to Craft"
-Lockit.UI_GUIDE_SULFURAS_CRAFT_INFO = "To get the recipe, +1 |cnIQ4:%s|r is required (|cnNORMAL_FONT_COLOR:%d in total|r).\n|cnNORMAL_FONT_COLOR:Note:|r The hammer is tradeable so any Blacksmith with the recipe learned can craft it."
-Lockit.UI_GUIDE_SULFURAS_CRAFT_NOTE = " * The counters include reagents in |cnNORMAL_FONT_COLOR:Bags|r, |cnNORMAL_FONT_COLOR:Bank|r, and |cnNORMAL_FONT_COLOR:Warband Bank|r."
-Lockit.UI_GUIDE_SULFURAS_BUY_TITLE = "Buy the hammer on |cnNORMAL_FONT_COLOR:the Auction House|r"
-Lockit.UI_GUIDE_SULFURAS_BUY_LABEL = "OR"
+Lockit.UI_GUIDE_SULFURAS_HAMMER_OBTAIN_ITEM = "Obtain %s"
+Lockit.UI_GUIDE_SULFURAS_HAMMER_CRAFT_TITLE = "Craft Summary"
+Lockit.UI_GUIDE_SULFURAS_HAMMER_CRAFT_INFO = "To get the recipe, +1 |cnIQ4:%s|r is required (|cnNORMAL_FONT_COLOR:%d in total|r).\n|cnNORMAL_FONT_COLOR:Note:|r The hammer is tradeable so any Blacksmith with the recipe learned can craft it."
+Lockit.UI_GUIDE_SULFURAS_HAMMER_CRAFT_NOTE = " * The counters include reagents in |cnNORMAL_FONT_COLOR:Bags|r, |cnNORMAL_FONT_COLOR:Bank|r, and |cnNORMAL_FONT_COLOR:Warband Bank|r."
+Lockit.UI_GUIDE_SULFURAS_HAMMER_BUY_OR = "OR"
+Lockit.UI_GUIDE_SULFURAS_HAMMER_BUY_TITLE = "Buy the hammer on |cnNORMAL_FONT_COLOR:the Auction House|r"
+Lockit.UI_GUIDE_SULFURAS_FINISH_TITLE = "Create the Legendary"
+Lockit.UI_GUIDE_SULFURAS_FINISH_EQUIP_ITEM = "Equip the legendary to earn the Feat of Strength!"
 
 -- Azzinoth
 Lockit.UI_GUIDE_AZZINOTH_TITLE = "Illidan\nStormrage"
@@ -157,6 +159,7 @@ Lockit.UI_GUIDE_RAESHALARE_DROP_CHANCE = "|cnNORMAL_FONT_COLOR:Drop chance:|r ap
 -- Armory window
 Lockit.UI_ARMORY_PREVIEW_OWNED_DATE_SEQUENCE = "Date: %s"
 Lockit.UI_ARMORY_PREVIEW_GUIDE_HEADER = "Guide"
+Lockit.UI_ARMORY_PREVIEW_GUIDE_STAGE_COUNTER = "Stage %d/%d"
 
 Lockit.UI_ARMORY_PREVIEW_GUIDE_QUEST_START_TITLE = "Start the quest %s"       -- %s: a Quest title
 Lockit.UI_ARMORY_PREVIEW_GUIDE_QUEST_COMPLETE_TITLE = "Complete the quest %s" -- %s: a Quest title

@@ -16,8 +16,9 @@ local Lockit = API.Lockit
 
 --- Preview frame containing information on whether the Legendary is owned and how to get it.
 ---@class (exact) PreviewFrame : PreviewFrameXml
----@field GuideFrames table<number, Frame>
+---@field GuideFrames table<number, GuideFrameBase>
 ---@field displayedData LegendaryData
+---@field shownGuideID number
 LegendaryArmory_PreviewFrameMixin = {}
 
 ---@param self PreviewFrame
@@ -36,6 +37,25 @@ function LegendaryArmory_PreviewFrameMixin:OnLoad()
     end
 
     do
+        local switcher = self.GuidePanel.StageSwitcher
+
+        switcher.Backward:SetScript("OnClick", function()
+            local currentGuide = self.GuideFrames[self.shownGuideID]
+            local displayed = currentGuide:GetDisplayedStage()
+            local new = displayed - 1
+            currentGuide:DisplayStage(new)
+            self:RefreshSwitcher(new)
+        end)
+        switcher.Forward:SetScript("OnClick", function()
+            local currentGuide = self.GuideFrames[self.shownGuideID]
+            local displayed = currentGuide:GetDisplayedStage()
+            local new = displayed + 1
+            currentGuide:DisplayStage(new)
+            self:RefreshSwitcher(new)
+        end)
+    end
+
+    do
         local panel = self.GuidePanel
         panel.HeaderLabel:SetText(Lockit.UI_ARMORY_PREVIEW_GUIDE_HEADER)
 
@@ -43,9 +63,6 @@ function LegendaryArmory_PreviewFrameMixin:OnLoad()
             self.GuidePanel:Hide()
             self:DisplayOwned()
         end)
-
-        panel.StageSwitcher.Backward:Disable()
-        panel.StageSwitcher.Forward:Disable()
 
         do
             local topPadding = 5
@@ -87,6 +104,8 @@ function LegendaryArmory_PreviewFrameMixin:HideAllGuides()
     for _, frame in pairs(self.GuideFrames) do
         frame:Hide()
     end
+
+    self.shownGuideID = nil
 end
 
 ---@param self PreviewFrame
@@ -98,6 +117,7 @@ function LegendaryArmory_PreviewFrameMixin:Refresh(data)
     self.Name:SetText(data.name)
 
     if data.isOwned then
+        self:HideAllGuides()
         self.GuidePanel:Hide()
         self:DisplayOwned()
     else
@@ -154,23 +174,27 @@ function LegendaryArmory_PreviewFrameMixin:DisplayGuide()
         panel.ScrollBar:Hide()
         panel.StepsList:Hide()
         self:HideAllGuides()
+        panel.StageSwitcher:Show()
 
         local guideFrame = self.GuideFrames[data.config.itemCodeMain]
         if guideFrame then
             guideFrame:Show()
         else
-            ---@type GuideFrameBase
-            local frame = CreateFrame("Frame", "$parent.GuideFrame_" .. data.config.itemCodeMain,
+            guideFrame = CreateFrame("Frame", "$parent.GuideFrame_" .. data.config.itemCodeMain,
                 panel, data.config.guideFrame)
-            frame:ClearAllPoints()
-            frame:SetPoint("TOPLEFT", panel.StageSwitcher, "BOTTOMLEFT")
-            frame:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT")
-            frame:Init()
+            guideFrame:ClearAllPoints()
+            guideFrame:SetPoint("TOPLEFT", panel.StageSwitcher, "BOTTOMLEFT")
+            guideFrame:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT")
+            guideFrame:Init()
 
-            self.GuideFrames[data.config.itemCodeMain] = frame
+            self.GuideFrames[data.config.itemCodeMain] = guideFrame
         end
+
+        self.shownGuideID = data.config.itemCodeMain
+        self:RefreshSwitcher(guideFrame:GetDisplayedStage())
     else
         self:HideAllGuides()
+        panel.StageSwitcher:Hide()
 
         local dataProvider = CreateDataProvider()
 
@@ -181,6 +205,36 @@ function LegendaryArmory_PreviewFrameMixin:DisplayGuide()
         panel.ScrollBar:Show()
         panel.StepsList:Show()
         panel.StepsList:SetDataProvider(dataProvider)
+    end
+end
+
+---@param self PreviewFrame
+---@param current number
+function LegendaryArmory_PreviewFrameMixin:RefreshSwitcher(current)
+    local switcher = self.GuidePanel.StageSwitcher
+
+    if not self.shownGuideID then
+        switcher.StageLabel:SetText("ERROR")
+        return
+    end
+
+    local total = self.GuideFrames[self.shownGuideID]:GetStagesCount()
+    local stageText = string.format(Lockit.UI_ARMORY_PREVIEW_GUIDE_STAGE_COUNTER, current, total)
+    switcher.StageLabel:SetText(stageText)
+
+    if current == 1 then
+        switcher.Backward:Disable()
+        if total == 1 then
+            switcher.Forward:Disable()
+        else
+            switcher.Forward:Enable()
+        end
+    elseif current == total then
+        switcher.Backward:Enable()
+        switcher.Forward:Disable()
+    else
+        switcher.Backward:Enable()
+        switcher.Forward:Enable()
     end
 end
 

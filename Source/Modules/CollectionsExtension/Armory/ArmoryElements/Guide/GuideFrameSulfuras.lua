@@ -14,6 +14,8 @@ local Lockit = API.Lockit
 
 local RAGNAROS_ENCOUNTER_ID = 1528
 
+local ITEM_CODE_SULFURAS = 17182
+
 local ITEM_CODE_EYE = 17204
 local REQUIRED_EYE = 1
 
@@ -61,10 +63,17 @@ end
 function LegendaryArmory_GuideFrameSulfurasMixin:Init()
     -- Logger:Log("[GuideFrameSulfuras] Init")
 
-    -- self:InitStage1()
+    self:InitStage1()
     self:InitStage2()
+    self:InitStage3()
 
-    self.Stage2:Show()
+    self.stageFrames = {
+        self.Stage1,
+        self.Stage2,
+        self.Stage3
+    }
+
+    LegendaryArmory_GuideFrameBaseMixin.Init(self)
 end
 
 ---@param self GuideFrameSulfuras
@@ -79,12 +88,12 @@ function LegendaryArmory_GuideFrameSulfurasMixin:InitStage1()
 
         local item = Item:CreateFromItemID(code)
         item:ContinueOnItemLoad(function()
-            local current, reguired = C_Item.GetItemCount(code, true), REQUIRED_EYE
-            local collected = current >= reguired
+            local current, required = C_Item.GetItemCount(code, true), REQUIRED_EYE
+            local collected = current >= required
             local icon = collected and CHECKMARK_ICON or CROSS_ICON
             local text = string.format("%s %s",
                 icon,
-                string.format(Lockit.UI_ARMORY_PREVIEW_GUIDE_LOOT_TITLE, item:GetItemName(), current, reguired)
+                string.format(Lockit.UI_ARMORY_PREVIEW_GUIDE_LOOT_TITLE, item:GetItemName(), current, required)
             )
             widget:SetLabelText(text)
             widget:SetDesaturated(not collected)
@@ -123,15 +132,15 @@ function LegendaryArmory_GuideFrameSulfurasMixin:InitStage2()
             local icon = collected and CHECKMARK_ICON or CROSS_ICON
             local text = string.format("%s %s",
                 icon,
-                string.format(Lockit.UI_GUIDE_SULFURAS_OBTAIN_LABEL, item:GetItemName()))
+                string.format(Lockit.UI_GUIDE_SULFURAS_HAMMER_OBTAIN_ITEM, item:GetItemName()))
             widget:SetLabelText(text)
             widget:SetDesaturated(not collected)
             widget:DisplayBorderForQuality(item:GetItemQualityColor())
         end)
     end
 
-    stageFrame.CraftMode.Title:SetText(Lockit.UI_GUIDE_SULFURAS_CRAFT_TITLE)
-    stageFrame.CraftMode.NoteText:SetText(Lockit.UI_GUIDE_SULFURAS_CRAFT_NOTE)
+    stageFrame.CraftMode.Title:SetText(Lockit.UI_GUIDE_SULFURAS_HAMMER_CRAFT_TITLE)
+    stageFrame.CraftMode.NoteText:SetText(Lockit.UI_GUIDE_SULFURAS_HAMMER_CRAFT_NOTE)
 
     do
         ---@type CustomActionWidget
@@ -160,7 +169,7 @@ function LegendaryArmory_GuideFrameSulfurasMixin:InitStage2()
             widget:SetDesaturated(not collected)
             widget:DisplayBorderForQuality(item:GetItemQualityColor())
 
-            stageFrame.CraftMode.InfoText:SetText(string.format(Lockit.UI_GUIDE_SULFURAS_CRAFT_INFO,
+            stageFrame.CraftMode.InfoText:SetText(string.format(Lockit.UI_GUIDE_SULFURAS_HAMMER_CRAFT_INFO,
                 item:GetItemName(), REQUIRED_INGOT + 1))
         end)
     end
@@ -267,8 +276,65 @@ function LegendaryArmory_GuideFrameSulfurasMixin:InitStage2()
         end)
     end
 
-    stageFrame.BuyMode.OrLabel:SetText(Lockit.UI_GUIDE_SULFURAS_BUY_LABEL)
-    stageFrame.BuyMode.Title:SetText(Lockit.UI_GUIDE_SULFURAS_BUY_TITLE)
+    stageFrame.BuyMode.OrLabel:SetText(Lockit.UI_GUIDE_SULFURAS_HAMMER_BUY_OR)
+    stageFrame.BuyMode.Title:SetText(Lockit.UI_GUIDE_SULFURAS_HAMMER_BUY_TITLE)
+end
+
+---@param self GuideFrameSulfuras
+function LegendaryArmory_GuideFrameSulfurasMixin:InitStage3()
+    local stageFrame = self.Stage3
+
+    stageFrame.StageTarget.Title:SetText(Lockit.UI_GUIDE_SULFURAS_FINISH_TITLE)
+
+    do
+        ---@type CustomActionWidget
+        local widget = stageFrame.FinishFrame.Eye
+        local code = ITEM_CODE_EYE
+        widget:SetFrameInfo(API.Definitions.CodeType.Item, code)
+
+        local item = Item:CreateFromItemID(code)
+        item:ContinueOnItemLoad(function()
+            local current, required = C_Item.GetItemCount(code, true), REQUIRED_EYE
+            local collected = current >= required
+            widget:SetLabelText(item:GetItemName())
+            widget:SetDesaturated(not collected)
+            widget:DisplayBorderForQuality(item:GetItemQualityColor())
+        end)
+    end
+
+    do
+        ---@type CustomActionWidget
+        local widget = stageFrame.FinishFrame.Hammer
+        local code = ITEM_CODE_HAMMER
+        widget:SetFrameInfo(API.Definitions.CodeType.Item, code)
+
+        local item = Item:CreateFromItemID(code)
+        item:ContinueOnItemLoad(function()
+            local current = C_Item.GetItemCount(code, true, false, true, true)
+            local collected = current > 0
+            widget:SetLabelText(item:GetItemName())
+            widget:SetDesaturated(not collected)
+            widget:DisplayBorderForQuality(item:GetItemQualityColor())
+        end)
+    end
+
+    do
+        ---@type CustomActionWidget
+        local widget = stageFrame.FinishFrame.Sulfuras
+        local code = ITEM_CODE_SULFURAS
+        widget:SetFrameInfo(API.Definitions.CodeType.Item, code)
+
+        local item = Item:CreateFromItemID(code)
+        item:ContinueOnItemLoad(function()
+            local current = C_Item.GetItemCount(code, true)
+            local collected = current > 0
+            widget:SetLabelText(item:GetItemName())
+            widget:SetDesaturated(not collected)
+            widget:DisplayBorderForQuality(item:GetItemQualityColor())
+        end)
+    end
+
+    stageFrame.FinishFrame.InfoText:SetText(Lockit.UI_GUIDE_SULFURAS_FINISH_EQUIP_ITEM)
 end
 
 ---@param self GuideFrameSulfuras

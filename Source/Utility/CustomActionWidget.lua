@@ -37,151 +37,6 @@ local DEFAULT_TOOLTIP_ANCHOR = "ANCHOR_TOP"
 ---@field fontOverride string?
 LegendaryArmory_CustomActionWidgetMixin = {}
 
---- Set `OnClick` script.
----@param self CustomActionWidget
----@param func function
-function LegendaryArmory_CustomActionWidgetMixin:SetOnClick(func)
-    if func == nil then
-        return
-    end
-
-    local relKey = self.useMask and self.CircleMask or self
-    self.ClickCatcher:SetAllPoints(relKey)
-    self.ClickCatcher:SetSize(relKey:GetSize())
-    self.ClickCatcher:SetScript("OnClick", func)
-
-    self.InsecureAction:SetEnabled(false)
-    self.ClickCatcher:SetEnabled(true)
-end
-
---- Set InsecureAction button attributes.
----@param self CustomActionWidget
----@param attributes { [string]: string }
-function LegendaryArmory_CustomActionWidgetMixin:SetInsecureAction(attributes)
-    local relKey = self.useMask and self.CircleMask or self
-    self.InsecureAction:SetAllPoints(relKey)
-    self.InsecureAction:SetSize(relKey:GetSize())
-
-    for type, value in pairs(attributes) do
-        self.InsecureAction:SetAttribute(type, value)
-    end
-
-    self.ClickCatcher:SetEnabled(false)
-    self.InsecureAction:SetEnabled(true)
-end
-
----@param self CustomActionWidget
-function LegendaryArmory_CustomActionWidgetMixin:DisableInteraction()
-    self.ClickCatcher:SetEnabled(false)
-    self.InsecureAction:SetEnabled(false)
-end
-
----@param self CustomActionWidget
----@param desaturated boolean
-function LegendaryArmory_CustomActionWidgetMixin:SetDesaturated(desaturated)
-    self.Icon:SetDesaturated(desaturated)
-end
-
----@param self CustomActionWidget
----@param text string|integer|number
-function LegendaryArmory_CustomActionWidgetMixin:SetLabelText(text)
-    if text then
-        self.Label:SetText(tostring(text))
-    end
-end
-
----@param self CustomActionWidget
-local function SetFromAtlas(self)
-    if self.atlasTexture then
-        self.Icon:SetAtlas(self.atlasTexture)
-    end
-end
-
----@param self CustomActionWidget
-local function SetFromTexture(self)
-    ---@type string|number|integer
-    local texture = nil
-    local type, code = self.frameType, self.frameCode
-
-    if not code then
-        return
-    end
-
-    local canSet = true
-    local codeTypes = API.Definitions.CodeType
-    if type == codeTypes.Item then
-        texture = C_Item.GetItemIconByID(code)
-    elseif type == codeTypes.Spell then
-        texture = C_Spell.GetSpellTexture(code)
-    elseif type == codeTypes.Currency then
-        texture = C_CurrencyInfo.GetCurrencyInfo(code).iconFileID
-    elseif type == codeTypes.Achievement then
-        texture = select(10, GetAchievementInfo(code))
-    elseif type == codeTypes.Toy then
-        canSet = false
-        local toy = Item:CreateFromItemID(code)
-        toy:ContinueOnItemLoad(function()
-            self.Icon:SetTexture(select(3, C_ToyBox.GetToyInfo(code)))
-        end)
-    else
-        Logger:Log(Lockit.DEBUG_UNEXPECTED_ENUM_ELEMENT, tostring(codeTypes), type)
-    end
-
-    if texture and canSet then
-        self.Icon:SetTexture(texture)
-    end
-end
-
---- Set what kind of game entity this Frame displays. Used to display a proper tooltip.
----@param self CustomActionWidget
----@param frameType string Game entity type from [CodeType](lua://CodeType).
----@param frameCode number Corresponding in-game ID (e.g., `Item` ID).
-function LegendaryArmory_CustomActionWidgetMixin:SetFrameInfo(frameType, frameCode)
-    if not (frameType and FindInTable(API.Definitions.CodeType, frameType) and frameCode) then
-        return
-    end
-
-    self.frameType = frameType
-    self.frameCode = frameCode
-
-    self:RefreshWidget()
-end
-
----@param self CustomActionWidget
-function LegendaryArmory_CustomActionWidgetMixin:UpdateCooldown()
-    if not (self.frameType and self.frameCode) then
-        return
-    end
-
-    local cooldown = self.Cooldown
-    local start, duration, enable = C_Item.GetItemCooldown(self.frameCode)
-    if (cooldown and start and duration) then
-        if (enable) then
-            cooldown:Hide()
-        else
-            cooldown:Show()
-        end
-        cooldown:SetCooldown(start, duration)
-    else
-        cooldown:Hide()
-    end
-end
-
----@param self CustomActionWidget
-function LegendaryArmory_CustomActionWidgetMixin:UpdateIcon()
-    if self.atlasTexture then
-        SetFromAtlas(self)
-    else
-        SetFromTexture(self)
-    end
-end
-
----@param self CustomActionWidget
-function LegendaryArmory_CustomActionWidgetMixin:RefreshWidget()
-    self:UpdateIcon()
-    self:UpdateCooldown()
-end
-
 ---@param self CustomActionWidget
 function LegendaryArmory_CustomActionWidgetMixin:OnLoad()
     -- Logger:Log("CustomActionWidget `%s` OnLoad start", self:GetName())
@@ -284,7 +139,163 @@ end
 
 ---@param self CustomActionWidget
 function LegendaryArmory_CustomActionWidgetMixin:OnLeave()
-    GameTooltip:Hide()
+    securecall(GameTooltip.Hide, GameTooltip)
+end
+
+--- Set what kind of game entity this Frame displays. Used to display a proper tooltip.
+---@param self CustomActionWidget
+---@param frameType string Game entity type from [CodeType](lua://CodeType).
+---@param frameCode number Corresponding in-game ID (e.g., `Item` ID).
+function LegendaryArmory_CustomActionWidgetMixin:SetFrameInfo(frameType, frameCode)
+    if not (frameType and FindInTable(API.Definitions.CodeType, frameType) and frameCode) then
+        return
+    end
+
+    self.frameType = frameType
+    self.frameCode = frameCode
+
+    self:RefreshWidget()
+end
+
+---@param self CustomActionWidget
+function LegendaryArmory_CustomActionWidgetMixin:RefreshWidget()
+    self:UpdateIcon()
+    self:UpdateCooldown()
+end
+
+--- Set `OnClick` script.
+---@param self CustomActionWidget
+---@param func function
+function LegendaryArmory_CustomActionWidgetMixin:SetOnClick(func)
+    if func == nil then
+        return
+    end
+
+    local relKey = self.useMask and self.CircleMask or self
+    self.ClickCatcher:SetAllPoints(relKey)
+    self.ClickCatcher:SetSize(relKey:GetSize())
+    self.ClickCatcher:SetScript("OnClick", func)
+
+    self.InsecureAction:SetEnabled(false)
+    self.ClickCatcher:SetEnabled(true)
+end
+
+--- Set InsecureAction button attributes.
+---@param self CustomActionWidget
+---@param attributes { [string]: string }
+function LegendaryArmory_CustomActionWidgetMixin:SetInsecureAction(attributes)
+    local relKey = self.useMask and self.CircleMask or self
+    self.InsecureAction:SetAllPoints(relKey)
+    self.InsecureAction:SetSize(relKey:GetSize())
+
+    for type, value in pairs(attributes) do
+        self.InsecureAction:SetAttribute(type, value)
+    end
+
+    self.ClickCatcher:SetEnabled(false)
+    self.InsecureAction:SetEnabled(true)
+end
+
+---@param self CustomActionWidget
+function LegendaryArmory_CustomActionWidgetMixin:DisableInteraction()
+    self.ClickCatcher:SetEnabled(false)
+    self.InsecureAction:SetEnabled(false)
+end
+
+---@param self CustomActionWidget
+function LegendaryArmory_CustomActionWidgetMixin:UpdateCooldown()
+    if not (self.frameType and self.frameCode) then
+        return
+    end
+
+    local cooldown = self.Cooldown
+    local start, duration, enable = C_Item.GetItemCooldown(self.frameCode)
+    if (cooldown and start and duration) then
+        if (enable) then
+            cooldown:Hide()
+        else
+            cooldown:Show()
+        end
+        cooldown:SetCooldown(start, duration)
+    else
+        cooldown:Hide()
+    end
+end
+
+---@param self CustomActionWidget
+---@param text string|integer|number
+function LegendaryArmory_CustomActionWidgetMixin:SetLabelText(text)
+    if text then
+        self.Label:SetText(tostring(text))
+    end
+end
+
+---@param self CustomActionWidget
+local function SetFromAtlas(self)
+    if self.atlasTexture then
+        self.Icon:SetAtlas(self.atlasTexture)
+    end
+end
+
+---@param self CustomActionWidget
+local function SetFromTexture(self)
+    ---@type string|number|integer
+    local texture = nil
+    local type, code = self.frameType, self.frameCode
+
+    if not code then
+        return
+    end
+
+    local canSet = true
+    local codeTypes = API.Definitions.CodeType
+    if type == codeTypes.Item then
+        texture = C_Item.GetItemIconByID(code)
+    elseif type == codeTypes.Spell then
+        texture = C_Spell.GetSpellTexture(code)
+    elseif type == codeTypes.Currency then
+        texture = C_CurrencyInfo.GetCurrencyInfo(code).iconFileID
+    elseif type == codeTypes.Achievement then
+        texture = select(10, GetAchievementInfo(code))
+    elseif type == codeTypes.Toy then
+        canSet = false
+        local toy = Item:CreateFromItemID(code)
+        toy:ContinueOnItemLoad(function()
+            self.Icon:SetTexture(select(3, C_ToyBox.GetToyInfo(code)))
+        end)
+    else
+        Logger:Log(Lockit.DEBUG_UNEXPECTED_ENUM_ELEMENT, tostring(codeTypes), type)
+    end
+
+    if texture and canSet then
+        self.Icon:SetTexture(texture)
+    end
+end
+
+---@param self CustomActionWidget
+function LegendaryArmory_CustomActionWidgetMixin:UpdateIcon()
+    if self.atlasTexture then
+        SetFromAtlas(self)
+    else
+        SetFromTexture(self)
+    end
+end
+
+---@param self CustomActionWidget
+---@param desaturated boolean
+function LegendaryArmory_CustomActionWidgetMixin:SetDesaturated(desaturated)
+    self.Icon:SetDesaturated(desaturated)
+end
+
+---@param self CustomActionWidget
+---@param colorData ItemQualityColorData
+function LegendaryArmory_CustomActionWidgetMixin:DisplayBorderForQuality(colorData)
+    if colorData then
+        self.IconBorder:SetVertexColor(colorData.r, colorData.g, colorData.b)
+        self.IconBorder:Show()
+    else
+        self.IconBorder:Hide()
+    end
 end
 
 --#region Xml annotations
@@ -292,6 +303,7 @@ end
 --- `LegendaryArmory_CustomActionWidgetTemplate`
 ---@class CustomActionWidgetXml : Frame
 ---@field Icon Texture
+---@field IconBorder Texture
 ---@field CircleMask MaskTexture
 ---@field InteractionBlockedOverlay Texture
 ---@field Label FontString

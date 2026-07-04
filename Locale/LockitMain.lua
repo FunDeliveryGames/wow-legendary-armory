@@ -121,7 +121,13 @@ Lockit.CONFIG_QUEST_77193_TITLE = "The Power of Temptation"
 -- Guides
 
 Lockit.UI_GUIDE_WEEKLY_STATUS_KILLED = "|cnNORMAL_FONT_COLOR:This week:|r |A:common-icon-checkmark:15:15|a |cnDIM_GREEN_FONT_COLOR:Killed|r"
-Lockit.UI_GUIDE_WEEKLY_STATUS_NOT_KILLED = "|cnNORMAL_FONT_COLOR:This week:|r |A:QuestLegendary:15:15|a |cnWARNING_FONT_COLOR:NOT Killed|r"
+Lockit.UI_GUIDE_WEEKLY_STATUS_NOT_KILLED = "|cnNORMAL_FONT_COLOR:This week:|r|A:QuestLegendary:15:15|a|cnWARNING_FONT_COLOR:NOT Killed|r"
+
+-- Sulfuras
+Lockit.UI_GUIDE_SULFURAS_TITLE = "Ragnaros"
+Lockit.UI_GUIDE_SULFURAS_LOCATION = "|cnNORMAL_FONT_COLOR:Location:|r Burning Steppes / Searing Gorge (Eastern Kingdoms)"
+Lockit.UI_GUIDE_SULFURAS_INSTANCE = "|cnNORMAL_FONT_COLOR:Raid:|r Molten Core"
+Lockit.UI_GUIDE_SULFURAS_EYE_DROP_CHANCE = "|cnNORMAL_FONT_COLOR:Drop chance:|r approx. 4%"
 
 -- Azzinoth
 Lockit.UI_GUIDE_AZZINOTH_TITLE = "Illidan\nStormrage"
@@ -144,7 +150,7 @@ Lockit.UI_GUIDE_RAESHALARE_DROP_CHANCE = "|cnNORMAL_FONT_COLOR:Drop chance:|r ap
 
 -- Armory window
 Lockit.UI_ARMORY_PREVIEW_OWNED_DATE_SEQUENCE = "Date: %s"
-Lockit.UI_ARMORY_PREVIEW_GUIDE_HEADER = "Obtaining Guide"
+Lockit.UI_ARMORY_PREVIEW_GUIDE_HEADER = "Guide"
 
 Lockit.UI_ARMORY_PREVIEW_GUIDE_QUEST_START_TITLE = "Start the quest %s"       -- %s: a Quest title
 Lockit.UI_ARMORY_PREVIEW_GUIDE_QUEST_COMPLETE_TITLE = "Complete the quest %s" -- %s: a Quest title

@@ -44,6 +44,9 @@ function LegendaryArmory_PreviewFrameMixin:OnLoad()
             self:DisplayOwned()
         end)
 
+        panel.StageSwitcher.Backward:Disable()
+        panel.StageSwitcher.Forward:Disable()
+
         do
             local topPadding = 5
             local bottomPadding = 20

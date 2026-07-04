@@ -61,6 +61,7 @@ Config.LEGENDARIES = {
         itemCodeMain = 17182,
         appearanceIDMain = 5131,
         achievement = 429,
+        guideFrame = "LegendaryArmory_GuideFrameSulfurasTemplate",
         guideSteps = {
             {
                 kind = API.Definitions.GuideStepKind.loot,
@@ -692,5 +693,10 @@ Config.BOSS_ENCOUNTER_INFO = {
     [1590] = {
         instanceID = 564,
         encounterIndex = 9
+    },
+    -- Ragnaros (Molten Core)
+    [1528] = {
+        instanceID = 409,
+        encounterIndex = 10
     }
 }

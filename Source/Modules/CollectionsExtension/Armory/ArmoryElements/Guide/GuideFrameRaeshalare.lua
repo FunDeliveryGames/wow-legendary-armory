@@ -21,10 +21,8 @@ local SYLVANAS_ENCOUNTER_ID = 2441
 LegendaryArmory_GuideFrameRaeshalareMixin = CreateFromMixins(LegendaryArmory_GuideFrameBaseMixin)
 
 ---@param self GuideFrameRaeshalare
----@param guidePanel PreviewGuidePanelXml
-function LegendaryArmory_GuideFrameRaeshalareMixin:Init(guidePanel)
+function LegendaryArmory_GuideFrameRaeshalareMixin:Init()
     -- Logger:Log("[GuideFrameRaeshalare] Init")
-    LegendaryArmory_GuideFrameBaseMixin.Init(self, guidePanel)
 
     do
         local panel = self.BossPoster
@@ -62,7 +60,7 @@ end
 --#region Xml annotations
 
 --- `LegendaryArmory_GuideFrameRaeshalareTemplate`
----@class GuideFrameRaeshalareXml : Frame
+---@class GuideFrameRaeshalareXml : GuideFrameBaseXml
 ---@field Title FontString
 ---@field DropChance FontString
 ---@field Location FontString

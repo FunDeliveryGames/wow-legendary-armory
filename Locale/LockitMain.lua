@@ -144,7 +144,7 @@ Lockit.UI_GUIDE_RAESHALARE_DROP_CHANCE = "|cnNORMAL_FONT_COLOR:Drop chance:|r ap
 
 -- Armory window
 Lockit.UI_ARMORY_PREVIEW_OWNED_DATE_SEQUENCE = "Date: %s"
-Lockit.UI_ARMORY_PREVIEW_GUIDE_HEADER = "How to Get:"
+Lockit.UI_ARMORY_PREVIEW_GUIDE_HEADER = "Obtaining Guide"
 
 Lockit.UI_ARMORY_PREVIEW_GUIDE_QUEST_START_TITLE = "Start the quest %s"       -- %s: a Quest title
 Lockit.UI_ARMORY_PREVIEW_GUIDE_QUEST_COMPLETE_TITLE = "Complete the quest %s" -- %s: a Quest title

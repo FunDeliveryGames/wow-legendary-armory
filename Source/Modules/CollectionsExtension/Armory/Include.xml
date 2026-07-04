@@ -7,6 +7,7 @@
 	<Script file="ArmoryElements\LegendaryPreview.lua" />
 
 	<Script file="ArmoryElements\Guide\GuideFrameBase.lua" />
+	<Include file="ArmoryElements\Guide\GuideFrameBase.xml" />
 	<Include file="ArmoryElements\Guide\GuideFrameAzzinoth.xml" />
 	<Script file="ArmoryElements\Guide\GuideFrameAzzinoth.lua" />
 	<Include file="ArmoryElements\Guide\GuideFrameThoridal.xml" />

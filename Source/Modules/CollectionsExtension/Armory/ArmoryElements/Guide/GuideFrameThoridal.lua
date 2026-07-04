@@ -21,10 +21,8 @@ local KILJAEDAN_ENCOUNTER_ID = 1596
 LegendaryArmory_GuideFrameThoridalMixin = CreateFromMixins(LegendaryArmory_GuideFrameBaseMixin)
 
 ---@param self GuideFrameThoridal
----@param guidePanel PreviewGuidePanelXml
-function LegendaryArmory_GuideFrameThoridalMixin:Init(guidePanel)
+function LegendaryArmory_GuideFrameThoridalMixin:Init()
     -- Logger:Log("[GuideFrameThoridal] Init")
-    LegendaryArmory_GuideFrameBaseMixin.Init(self, guidePanel)
 
     do
         local panel = self.BossPoster
@@ -62,7 +60,7 @@ end
 --#region Xml annotations
 
 --- `LegendaryArmory_GuideFrameThoridalTemplate`
----@class GuideFrameThoridalXml : Frame
+---@class GuideFrameThoridalXml : GuideFrameBaseXml
 ---@field Title FontString
 ---@field DropChance FontString
 ---@field Location FontString

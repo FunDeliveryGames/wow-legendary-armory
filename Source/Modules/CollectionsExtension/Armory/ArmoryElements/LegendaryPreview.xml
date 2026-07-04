@@ -88,6 +88,13 @@
                             y="-10" />
                     </Anchors>
                 </FontString>
+                <Texture parentKey="Divider" atlas="RecipeList-Divider">
+                    <Size x="390" y="7" />
+                    <Anchors>
+                        <Anchor point="CENTER" relativeKey="$parent.Name"
+                            relativePoint="BOTTOM" />
+                    </Anchors>
+                </Texture>
             </Layer>
         </Layers>
         <Frames>
@@ -122,8 +129,19 @@
                             <Anchor point="CENTER" />
                         </Anchors>
                     </DressUpModel>
+
+                    <Button parentKey="ShowGuide" inherits="MagicButtonTemplate" text="GUIDE">
+                        <Size x="50" y="25" />
+                        <KeyValues>
+                            <KeyValue key="fitTextWidthPadding" value="5" />
+                        </KeyValues>
+                        <Anchors>
+                            <Anchor point="BOTTOMRIGHT" />
+                        </Anchors>
+                    </Button>
                 </Frames>
             </Frame>
+
             <Frame parentKey="GuidePanel" hidden="true">
                 <Anchors>
                     <Anchor point="TOPLEFT" relativeKey="$parent.Name" relativePoint="BOTTOMLEFT" />
@@ -133,7 +151,7 @@
                     <Layer level="OVERLAY">
                         <FontString parentKey="HeaderLabel" inherits="GameFontHighlightMedium"
                             text="GUIDE:">
-                            <Size y="30" />
+                            <Size y="25" />
                             <Anchors>
                                 <Anchor point="TOPLEFT" relativeKey="$parent"
                                     relativePoint="TOPLEFT" />
@@ -144,9 +162,65 @@
                     </Layer>
                 </Layers>
                 <Frames>
-                    <Frame parentKey="StepsList" inherits="WowScrollBoxList" frameStrata="HIGH">
+                    <Frame parentKey="StageSwitcher">
+                        <Size y="30" />
                         <Anchors>
                             <Anchor point="TOPLEFT" relativeKey="$parent.HeaderLabel"
+                                relativePoint="BOTTOMLEFT" />
+                            <Anchor point="TOPRIGHT" relativeKey="$parent.HeaderLabel"
+                                relativePoint="BOTTOMRIGHT" />
+                        </Anchors>
+                        <Layers>
+                            <Layer level="OVERLAY">
+                                <FontString parentKey="StageLabel"
+                                    inherits="GameFontHighlightMedium" text="STAGE 1/1">
+                                    <Size y="30" />
+                                    <Anchors>
+                                        <Anchor point="CENTER" />
+                                    </Anchors>
+                                </FontString>
+                            </Layer>
+                        </Layers>
+                        <Frames>
+                            <Button parentKey="Backward">
+                                <Size x="24" y="33" />
+                                <Anchors>
+                                    <Anchor point="LEFT" />
+                                </Anchors>
+                                <NormalTexture atlas="CovenantSanctum-Renown-Arrow" />
+                                <HighlightTexture atlas="CovenantSanctum-Renown-Arrow-Hover" />
+                                <PushedTexture atlas="CovenantSanctum-Renown-Arrow-Depressed" />
+                                <DisabledTexture atlas="CovenantSanctum-Renown-Arrow-Disabled" />
+                            </Button>
+                            <Button parentKey="Forward">
+                                <Size x="24" y="33" />
+                                <Anchors>
+                                    <Anchor point="RIGHT" />
+                                </Anchors>
+                                <NormalTexture atlas="CovenantSanctum-Renown-Arrow"
+                                    rotation="180" />
+                                <HighlightTexture atlas="CovenantSanctum-Renown-Arrow-Hover"
+                                    rotation="180" />
+                                <PushedTexture atlas="CovenantSanctum-Renown-Arrow-Depressed"
+                                    rotation="180" />
+                                <DisabledTexture atlas="CovenantSanctum-Renown-Arrow-Disabled"
+                                    rotation="180" />
+                            </Button>
+                        </Frames>
+                    </Frame>
+
+                    <Button parentKey="HideGuide" inherits="UIPanelCloseButtonNoScripts"
+                        hidden="true">
+                        <Size x="20" y="20" />
+                        <Anchors>
+                            <Anchor point="RIGHT" relativeKey="$parent.HeaderLabel"
+                                relativePoint="RIGHT" x="-3" />
+                        </Anchors>
+                    </Button>
+
+                    <Frame parentKey="StepsList" inherits="WowScrollBoxList" frameStrata="HIGH">
+                        <Anchors>
+                            <Anchor point="TOPLEFT" relativeKey="$parent.StageSwitcher"
                                 relativePoint="BOTTOMLEFT" />
                             <Anchor point="BOTTOMRIGHT" relativeKey="$parent"
                                 relativePoint="BOTTOMRIGHT" />

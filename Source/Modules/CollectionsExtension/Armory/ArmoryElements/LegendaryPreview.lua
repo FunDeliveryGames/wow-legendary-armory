@@ -17,6 +17,7 @@ local Lockit = API.Lockit
 --- Preview frame containing information on whether the Legendary is owned and how to get it.
 ---@class (exact) PreviewFrame : PreviewFrameXml
 ---@field GuideFrames table<number, Frame>
+---@field displayedData LegendaryData
 LegendaryArmory_PreviewFrameMixin = {}
 
 ---@param self PreviewFrame
@@ -27,33 +28,44 @@ function LegendaryArmory_PreviewFrameMixin:OnLoad()
 
     do
         local panel = self.OwnedPanel
-        panel.OwnedLabel:SetText(_G["CATALOG_SHOP_PRODUCT_OWNED"])
+        panel.OwnedLabel:SetText(_G["CRITERIA_COMPLETED"])
+        panel.ShowGuide:SetScript("OnClick", function()
+            self.OwnedPanel:Hide()
+            self:DisplayGuide()
+        end)
     end
 
     do
         local panel = self.GuidePanel
         panel.HeaderLabel:SetText(Lockit.UI_ARMORY_PREVIEW_GUIDE_HEADER)
 
-        local topPadding = 5
-        local bottomPadding = 20
-        local leftPadding = 10
-        local rightPadding = 25
-        local vertSpacing = 5
-        local view = CreateScrollBoxListLinearView(topPadding, bottomPadding,
-            leftPadding, rightPadding, vertSpacing)
+        panel.HideGuide:SetScript("OnClick", function()
+            self.GuidePanel:Hide()
+            self:DisplayOwned()
+        end)
 
-        view:SetElementInitializer(
-            "LegendaryArmory_GuideStepFrameTemplate",
-            ---@param frame GuideStepFrame
-            ---@param elementData GuideStepConfig
-            function(frame, elementData)
-                frame:Init(elementData)
-            end
-        )
+        do
+            local topPadding = 5
+            local bottomPadding = 20
+            local leftPadding = 10
+            local rightPadding = 25
+            local vertSpacing = 5
+            local view = CreateScrollBoxListLinearView(topPadding, bottomPadding,
+                leftPadding, rightPadding, vertSpacing)
 
-        view:SetElementExtent(40)
+            view:SetElementInitializer(
+                "LegendaryArmory_GuideStepFrameTemplate",
+                ---@param frame GuideStepFrame
+                ---@param elementData GuideStepConfig
+                function(frame, elementData)
+                    frame:Init(elementData)
+                end
+            )
 
-        ScrollUtil.InitScrollBoxListWithScrollBar(panel.StepsList, panel.ScrollBar, view)
+            view:SetElementExtent(40)
+
+            ScrollUtil.InitScrollBoxListWithScrollBar(panel.StepsList, panel.ScrollBar, view)
+        end
     end
 end
 
@@ -79,21 +91,26 @@ end
 function LegendaryArmory_PreviewFrameMixin:Refresh(data)
     -- Logger:Log("[PreviewFrame] Refresh")
 
+    self.displayedData = data
     self.Name:SetText(data.name)
 
     if data.isOwned then
         self.GuidePanel:Hide()
-        self:DisplayOwned(data)
+        self:DisplayOwned()
     else
         self.OwnedPanel:Hide()
-        self:DisplayGuide(data)
+        self:DisplayGuide()
     end
 end
 
 ---@param self PreviewFrame
----@param data LegendaryData
-function LegendaryArmory_PreviewFrameMixin:DisplayOwned(data)
+function LegendaryArmory_PreviewFrameMixin:DisplayOwned()
     -- Logger:Log("[PreviewFrame] DisplayOwned")
+
+    local data = self.displayedData
+    if not data then
+        return
+    end
 
     local panel = self.OwnedPanel
     panel.DateLabel:SetText(string.format(Lockit.UI_ARMORY_PREVIEW_OWNED_DATE_SEQUENCE, data.completionDate))
@@ -118,12 +135,17 @@ function LegendaryArmory_PreviewFrameMixin:DisplayOwned(data)
 end
 
 ---@param self PreviewFrame
----@param data LegendaryData
-function LegendaryArmory_PreviewFrameMixin:DisplayGuide(data)
+function LegendaryArmory_PreviewFrameMixin:DisplayGuide()
     -- Logger:Log("[PreviewFrame] DisplayGuide")
+
+    local data = self.displayedData
+    if not data then
+        return
+    end
 
     local panel = self.GuidePanel
     panel:Show()
+    panel.HideGuide:SetShown(data.isOwned)
 
     if data.config.guideFrame then
         panel.ScrollBar:Hide()
@@ -135,8 +157,13 @@ function LegendaryArmory_PreviewFrameMixin:DisplayGuide(data)
             guideFrame:Show()
         else
             ---@type GuideFrameBase
-            local frame = CreateFrame("Frame", "GuideFrame_" .. data.config.itemCodeMain, panel, data.config.guideFrame)
-            frame:Init(panel)
+            local frame = CreateFrame("Frame", "$parent.GuideFrame_" .. data.config.itemCodeMain,
+                panel, data.config.guideFrame)
+            frame:ClearAllPoints()
+            frame:SetPoint("TOPLEFT", panel.StageSwitcher, "BOTTOMLEFT")
+            frame:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT")
+            frame:Init()
+
             self.GuideFrames[data.config.itemCodeMain] = frame
         end
     else
@@ -156,8 +183,15 @@ end
 
 --#region Xml annotations
 
+---@class PreviewGuideStageSwitcherXml : Frame
+---@field StageLabel FontString
+---@field Backward Button
+---@field Forward Button
+
 ---@class PreviewGuidePanelXml : Frame
 ---@field HeaderLabel FontString
+---@field StageSwitcher PreviewGuideStageSwitcherXml
+---@field HideGuide Button
 ---@field StepsList Frame
 ---@field ScrollBar EventFrame
 

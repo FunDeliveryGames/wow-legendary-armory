@@ -27,10 +27,8 @@ local CROSS_ICON = "|A:common-icon-redx:15:15|a"
 LegendaryArmory_GuideFrameAzzinothMixin = CreateFromMixins(LegendaryArmory_GuideFrameBaseMixin)
 
 ---@param self GuideFrameAzzinoth
----@param guidePanel PreviewGuidePanelXml
-function LegendaryArmory_GuideFrameAzzinothMixin:Init(guidePanel)
+function LegendaryArmory_GuideFrameAzzinothMixin:Init()
     -- Logger:Log("[GuideFrameAzzinoth] Init")
-    LegendaryArmory_GuideFrameBaseMixin.Init(self, guidePanel)
 
     do
         local panel = self.BossPoster
@@ -114,7 +112,7 @@ end
 --#region Xml annotations
 
 --- `LegendaryArmory_GuideFrameAzzinothTemplate`
----@class GuideFrameAzzinothXml : Frame
+---@class GuideFrameAzzinothXml : GuideFrameBaseXml
 ---@field Title FontString
 ---@field DropChance FontString
 ---@field Location FontString

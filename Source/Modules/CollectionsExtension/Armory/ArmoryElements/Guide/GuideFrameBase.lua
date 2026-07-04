@@ -15,19 +15,16 @@ local Lockit = API.Lockit
 --#endregion
 
 --- Guide frames' base Mixin.
---- Main purpose for now: provide a base class to be used as a type and guarantee Init function availability.
 ---@class (exact) GuideFrameBase : GuideFrameBaseXml
 LegendaryArmory_GuideFrameBaseMixin = {}
 
 ---@param self GuideFrameBase
----@param guidePanel PreviewGuidePanelXml
-function LegendaryArmory_GuideFrameBaseMixin:Init(guidePanel)
-    self:ClearAllPoints()
-    self:SetPoint("TOPLEFT", guidePanel.HeaderLabel, "BOTTOMLEFT")
-    self:SetPoint("BOTTOMRIGHT", guidePanel, "BOTTOMRIGHT")
+function LegendaryArmory_GuideFrameBaseMixin:Init()
+    -- Virtual, exact init done in the inherited frames for the actual guides
 end
 
 --#region Xml annotations
 
+--- `LegendaryArmory_GuideFrameBaseTemplate`
 ---@class GuideFrameBaseXml : Frame
 --#endregion

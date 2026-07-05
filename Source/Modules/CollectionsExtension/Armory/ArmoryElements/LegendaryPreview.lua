@@ -12,6 +12,9 @@ local Lockit = API.Lockit
 
 --#region Constants
 
+local MODEL_BASE_SIZE_X = 78
+local MODEL_BASE_SIZE_Y = 104
+
 --#endregion
 
 --- Preview frame containing information on whether the Legendary is owned and how to get it.
@@ -34,6 +37,92 @@ function LegendaryArmory_PreviewFrameMixin:OnLoad()
             self.OwnedPanel:Hide()
             self:DisplayGuide()
         end)
+
+        -- -- For tests
+        -- local model = panel.ModelMain
+
+        -- -- Left button - drag
+        -- model:SetMovable(true)
+        -- model:EnableMouse(true)
+        -- model:RegisterForDrag("LeftButton")
+
+        -- model:SetScript("OnDragStart", function(self)
+        --     self:StartMoving()
+        -- end)
+        -- model:SetScript("OnDragStop", function(self)
+        --     self:StopMovingOrSizing()
+
+        --     local cx, cy = self:GetCenter()
+        --     local tx, ty = panel:GetCenter()
+
+        --     local scale = panel:GetEffectiveScale()
+
+        --     local x = (cx - tx) / scale
+        --     local y = (cy - ty) / scale
+
+        --     self:ClearAllPoints()
+        --     self:SetPoint("CENTER", panel, "CENTER", x, y)
+        -- end)
+
+        -- -- Right button - rotation
+        -- local rotating = false
+        -- local lastX, lastY
+
+        -- local posX, posY, posZ = model:GetPosition()
+        -- local facing = 0
+
+        -- model:SetScript("OnMouseDown", function(self, button)
+        --     if button ~= "RightButton" then
+        --         return
+        --     end
+
+        --     rotating = true
+
+        --     lastX, lastY = GetCursorPosition()
+
+        --     posX, posY, posZ = self:GetPosition()
+        --     facing = self:GetFacing() or 0
+        -- end)
+
+        -- model:SetScript("OnMouseUp", function(self, button)
+        --     if button == "RightButton" then
+        --         rotating = false
+        --     elseif button == "LeftButton" then
+        --         Logger:Log("===============")
+        --         -- for i = 1, panel.ModelMain:GetNumPoints() do
+        --         --     print(i, panel.ModelMain:GetPoint(i))
+        --         -- end
+        --         Logger:Log("===============")
+        --         print("Viewport: ", panel.ModelMain:GetSize())
+        --         print("Scale: ", panel.ModelMain:GetScale())
+        --         print("Model scale: ", panel.ModelMain:GetModelScale())
+        --         print("Model pos: ", panel.ModelMain:GetPosition())
+        --         print("Camera pos: ", panel.ModelMain:GetCameraPosition())
+        --         Logger:Log("===============")
+        --     end
+        -- end)
+
+        -- model:SetScript("OnUpdate", function(self)
+        --     if not rotating then
+        --         return
+        --     end
+
+        --     local x, y = GetCursorPosition()
+
+        --     local dx = x - lastX
+        --     local dy = y - lastY
+
+        --     lastX = x
+        --     lastY = y
+
+        --     -- horizontal mouse = rotate
+        --     facing = facing - dx * 0.01
+        --     self:SetFacing(facing)
+
+        --     -- vertical mouse = move model up/down
+        --     posZ = posZ + dy * 0.002
+        --     self:SetPosition(posX, posY, posZ)
+        -- end)
     end
 
     do
@@ -137,7 +226,7 @@ function LegendaryArmory_PreviewFrameMixin:Refresh(data)
     self.displayedData = data
     self.Name:SetText(data.name)
 
-    if data.isOwned then
+    if data.isUnlockedByCharacter then
         self:HideAllGuides()
         self.GuidePanel:Hide()
         self:DisplayOwned()
@@ -159,23 +248,92 @@ function LegendaryArmory_PreviewFrameMixin:DisplayOwned()
     local panel = self.OwnedPanel
     panel.DateLabel:SetText(string.format(Lockit.UI_ARMORY_PREVIEW_OWNED_DATE_SEQUENCE, data.completionDate))
 
-    -- TODO: Setup models for each Legendary.
-    do
-        local model = panel.ModelMain
-
-        local appearanceID = data.config.appearanceIDMain
-        local x, y, mod = 78, 104, 3
-        model:SetSize(x * mod, y * mod)
-        model:Show()
-
-        local transmogLocation = TransmogUtil.GetTransmogLocation("MAINHANDSLOT", Enum.TransmogType.Appearance, false)
-        local cameraVariation = TransmogUtil.GetCameraVariation(transmogLocation)
-        local cameraID = C_TransmogCollection.GetAppearanceCameraID(appearanceID, cameraVariation)
-        Model_ApplyUICamera(model, cameraID)
-        model:SetItemAppearance(appearanceID)
-    end
+    self:RefreshModels()
 
     panel:Show()
+end
+
+-- TODO: Refactor
+---@param self PreviewFrame
+function LegendaryArmory_PreviewFrameMixin:RefreshModels()
+    local data = self.displayedData
+    local panel = self.OwnedPanel
+
+    do
+        local model = panel.ModelMain
+        local appearanceData = data.config.appearanceMain
+
+        if appearanceData then
+            local appearanceID = appearanceData.id
+            model:SetScale(1)
+            model:ClearAllPoints()
+            model:SetPoint("CENTER", panel, "CENTER", appearanceData.posX, appearanceData.posY)
+            model:Show()
+
+            local transmogLocation = TransmogUtil.GetTransmogLocation(appearanceData.slot, Enum.TransmogType.Appearance,
+                false)
+            local cameraVariation = TransmogUtil.GetCameraVariation(transmogLocation)
+            local cameraID = C_TransmogCollection.GetAppearanceCameraID(appearanceID, cameraVariation)
+
+            -- Order matters!
+            Model_ApplyUICamera(model, cameraID)  -- 1
+            model:SetItemAppearance(appearanceID) -- 2
+            model:SetSize(MODEL_BASE_SIZE_X * appearanceData.viewportScale,
+                MODEL_BASE_SIZE_Y * appearanceData.viewportScale)
+            if appearanceData.zoom then
+                -- TODO: It affects the whole frame, not just the model. Need to replace it with Camera scale or smth similar.
+                model:SetScale(appearanceData.zoom) -- 3
+            end
+
+            if appearanceData.customRotation then
+                model:SetPosition(appearanceData.customRotation.x,
+                    appearanceData.customRotation.y,
+                    appearanceData.customRotation.z)
+                model:SetRotation(appearanceData.customRotation.rotationRad)
+                model:SetPitch(appearanceData.customRotation.pitch)
+            end
+        else
+            model:Hide()
+        end
+    end
+
+    do
+        local model = panel.ModelOff
+        local appearanceData = data.config.appearanceOff
+
+        if appearanceData then
+            local appearanceID = appearanceData.id
+            model:SetScale(1)
+            model:ClearAllPoints()
+            model:SetPoint("CENTER", panel, "CENTER", appearanceData.posX, appearanceData.posY)
+            model:Show()
+
+            local transmogLocation = TransmogUtil.GetTransmogLocation(appearanceData.slot, Enum.TransmogType.Appearance,
+                false)
+            local cameraVariation = TransmogUtil.GetCameraVariation(transmogLocation)
+            local cameraID = C_TransmogCollection.GetAppearanceCameraID(appearanceID, cameraVariation)
+
+            -- Order matters!
+            Model_ApplyUICamera(model, cameraID)  -- 1
+            model:SetItemAppearance(appearanceID) -- 2
+            model:SetSize(MODEL_BASE_SIZE_X * appearanceData.viewportScale,
+                MODEL_BASE_SIZE_Y * appearanceData.viewportScale)
+            if appearanceData.zoom then
+                -- TODO: It affects the whole frame, not just the model. Need to replace it with Camera scale or smth similar.
+                model:SetScale(appearanceData.zoom) -- 3
+            end
+
+            if appearanceData.customRotation then
+                model:SetPosition(appearanceData.customRotation.x,
+                    appearanceData.customRotation.y,
+                    appearanceData.customRotation.z)
+                model:SetRotation(appearanceData.customRotation.rotationRad)
+                model:SetPitch(appearanceData.customRotation.pitch)
+            end
+        else
+            model:Hide()
+        end
+    end
 end
 
 ---@param self PreviewFrame
@@ -189,7 +347,7 @@ function LegendaryArmory_PreviewFrameMixin:DisplayGuide()
 
     local panel = self.GuidePanel
     panel:Show()
-    panel.HideGuide:SetShown(data.isOwned)
+    panel.HideGuide:SetShown(data.isUnlockedByCharacter)
 
     if data.config.guideFrame then
         panel.ScrollBar:Hide()
@@ -275,6 +433,7 @@ end
 
 ---@class PreviewOwnedPanelXml : Frame
 ---@field ModelMain DressUpModel
+---@field ModelOff DressUpModel
 ---@field OwnedLabel FontString
 ---@field DateLabel FontString
 

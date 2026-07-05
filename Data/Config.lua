@@ -35,17 +35,25 @@ Config.DEFAULT_CHARACTER_DATA = {
 ---@field standing number?
 ---@field indentLevel number?
 
+---@class (exact) LegendaryAppearanceData
+---@field id number Used to display a model for the Legendary. Can be found in Wago [ItemAppearance DB](https://wago.tools/db2/ItemAppearance) using DisplayID from WoWHead.
+---@field slot string [InventorySlotID](https://warcraft.wiki.gg/wiki/InventorySlotID)
+---@field posX number
+---@field posY number
+---@field viewportScale number
+---@field zoom number?
+
 ---@class (exact) LegendaryConfig
 ---@field expansion number
 ---@field isItemSet boolean? Whether the legendary is a part of a set. Used to display the set name and display Off Hand items.
 ---@field itemSetID number?
 ---@field itemCodeMain number
 ---@field itemCodeOff number?
----@field appearanceIDMain number Used to display a model for the Legendary. Can be found in Wago [ItemAppearance DB](https://wago.tools/db2/ItemAppearance) using DisplayID from WoWHead.
----@field appearanceIDOff number?
+---@field appearanceMain LegendaryAppearanceData
+---@field appearanceOff? LegendaryAppearanceData
 ---@field achievement number
 ---@field guideFrame string?
----@field guideSteps GuideStepConfig[]
+---@field guideSteps GuideStepConfig[]?
 
 ---@type LegendaryConfig[]
 Config.LEGENDARIES = {
@@ -59,29 +67,28 @@ Config.LEGENDARIES = {
     {
         expansion = LE_EXPANSION_CLASSIC,
         itemCodeMain = 17182,
-        appearanceIDMain = 5131,
+        appearanceMain = {
+            id = 5131,
+            posX = 25,
+            posY = 140,
+            viewportScale = 5,
+            slot = "MAINHANDSLOT"
+        },
         achievement = 429,
-        guideFrame = "LegendaryArmory_GuideFrameSulfurasTemplate",
-        guideSteps = {
-            {
-                kind = API.Definitions.GuideStepKind.loot,
-                action = API.Definitions.GuideStepAction.lootDrop,
-                itemCode = 17204,
-                requiredAmount = 1,
-            },
-            {
-                kind = API.Definitions.GuideStepKind.loot,
-                action = API.Definitions.GuideStepAction.obtainItem,
-                itemCode = 17193,
-                requiredAmount = 1
-            }
-        }
+        guideFrame = "LegendaryArmory_GuideFrameSulfurasTemplate"
     },
     -- Thunderfury, Blessed Blade of the Windseeker
     {
         expansion = LE_EXPANSION_CLASSIC,
         itemCodeMain = 19019,
-        appearanceIDMain = 5353,
+        appearanceMain = {
+            id = 5353,
+            posX = 0,
+            posY = -10,
+            viewportScale = 6,
+            zoom = 0.6,
+            slot = "MAINHANDSLOT"
+        },
         achievement = 428,
         guideSteps = {
             {
@@ -134,8 +141,36 @@ Config.LEGENDARIES = {
         itemSetID = 699,
         itemCodeMain = 32837,
         itemCodeOff = 32838,
-        appearanceIDMain = 8460,
-        appearanceIDOff = 8461,
+        appearanceMain = {
+            id = 8460,
+            posX = -20,
+            posY = 60,
+            viewportScale = 6.5,
+            zoom = 0.7,
+            customRotation = {
+                x = 0,
+                y = 0,
+                z = 0,
+                rotationRad = 1.57,
+                pitch = 0.9
+            },
+            slot = "MAINHANDSLOT"
+        },
+        appearanceOff = {
+            id = 8460, -- 8461? Model is the same so seems no difference.
+            posX = 20,
+            posY = 60,
+            viewportScale = 6.5,
+            zoom = 0.7,
+            customRotation = {
+                x = 0,
+                y = 0,
+                z = 0,
+                rotationRad = 1.57,
+                pitch = -0.9
+            },
+            slot = "MAINHANDSLOT"
+        },
         achievement = 426,
         guideFrame = "LegendaryArmory_GuideFrameAzzinothTemplate"
     },
@@ -143,7 +178,13 @@ Config.LEGENDARIES = {
     {
         expansion = LE_EXPANSION_BURNING_CRUSADE,
         itemCodeMain = 34334,
-        appearanceIDMain = 8925,
+        appearanceMain = {
+            id = 8925,
+            posX = 10,
+            posY = 20,
+            viewportScale = 3.7,
+            slot = "MAINHANDSLOT"
+        },
         achievement = 725,
         guideFrame = "LegendaryArmory_GuideFrameThoridalTemplate"
     },
@@ -151,7 +192,13 @@ Config.LEGENDARIES = {
     {
         expansion = LE_EXPANSION_WRATH_OF_THE_LICH_KING,
         itemCodeMain = 46017,
-        appearanceIDMain = 11613,
+        appearanceMain = {
+            id = 11613,
+            posX = 10,
+            posY = 90,
+            viewportScale = 4.7,
+            slot = "MAINHANDSLOT"
+        },
         achievement = 3142,
         guideSteps = {
             {
@@ -176,7 +223,13 @@ Config.LEGENDARIES = {
     {
         expansion = LE_EXPANSION_WRATH_OF_THE_LICH_KING,
         itemCodeMain = 49623,
-        appearanceIDMain = 12136,
+        appearanceMain = {
+            id = 12136,
+            posX = 50,
+            posY = 75,
+            viewportScale = 4.7,
+            slot = "MAINHANDSLOT"
+        },
         achievement = 4623,
         guideSteps = {
             {
@@ -270,7 +323,14 @@ Config.LEGENDARIES = {
     {
         expansion = LE_EXPANSION_CATACLYSM,
         itemCodeMain = 71086,
-        appearanceIDMain = 15522,
+        appearanceMain = {
+            id = 15522,
+            posX = 50,
+            posY = 130,
+            viewportScale = 5,
+            zoom = 0.8,
+            slot = "MAINHANDSLOT"
+        },
         achievement = 5839,
         guideSteps = {
             {
@@ -357,8 +417,38 @@ Config.LEGENDARIES = {
         itemSetID = 1087,
         itemCodeMain = 77949,
         itemCodeOff = 77950,
-        appearanceIDMain = 16977,
-        appearanceIDOff = 16977,
+        appearanceMain = {
+            id = 16977,
+            posX = -110,
+            posY = 110,
+            viewportScale = 6.5,
+            zoom = 0.7,
+            customRotation = {
+                x = 0,
+                y = 0,
+                z = 0,
+                rotationRad = 1.57,
+                pitch = 0.9
+            },
+            slot = "MAINHANDSLOT"
+        },
+        appearanceOff = {
+            id = 16977,
+            posX = 120,
+            posY = 20,
+            viewportScale = 6.5,
+            zoom = 0.7,
+            customRotation = {
+                x = 0,
+                y = 0,
+                z = 0,
+                rotationRad = -1.57,
+                pitch = 0.9
+            },
+            slot = "MAINHANDSLOT"
+        },
+        -- appearanceIDMain = 16977,
+        -- appearanceIDOff = 16977,
         achievement = 6181,
         guideSteps = {
             {
@@ -433,7 +523,13 @@ Config.LEGENDARIES = {
 
         expansion = LE_EXPANSION_SHADOWLANDS,
         itemCodeMain = 186414,
-        appearanceIDMain = 43276,
+        appearanceMain = {
+            id = 43276,
+            posX = 0,
+            posY = 10,
+            viewportScale = 4,
+            slot = "MAINHANDSLOT"
+        },
         achievement = 15191,
         guideFrame = "LegendaryArmory_GuideFrameRaeshalareTemplate"
     },
@@ -441,7 +537,13 @@ Config.LEGENDARIES = {
     {
         expansion = LE_EXPANSION_DRAGONFLIGHT,
         itemCodeMain = 204177,
-        appearanceIDMain = 80366,
+        appearanceMain = {
+            id = 80366,
+            posX = -30,
+            posY = 110,
+            viewportScale = 5,
+            slot = "MAINHANDSLOT"
+        },
         achievement = 18256,
         guideSteps = {
             {
@@ -503,7 +605,13 @@ Config.LEGENDARIES = {
     {
         expansion = LE_EXPANSION_DRAGONFLIGHT,
         itemCodeMain = 206448,
-        appearanceIDMain = 81425,
+        appearanceMain = {
+            id = 81425,
+            posX = 0,
+            posY = 110,
+            viewportScale = 4,
+            slot = "MAINHANDSLOT"
+        },
         achievement = 19450,
         guideSteps = {
             {

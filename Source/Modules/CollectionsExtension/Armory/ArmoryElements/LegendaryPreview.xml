@@ -124,11 +124,8 @@
                     </Layer>
                 </Layers>
                 <Frames>
-                    <DressUpModel parentKey="ModelMain" mixin="ItemModelBaseMixin">
-                        <Anchors>
-                            <Anchor point="CENTER" />
-                        </Anchors>
-                    </DressUpModel>
+                    <DressUpModel parentKey="ModelMain" mixin="ItemModelBaseMixin" />
+                    <DressUpModel parentKey="ModelOff" mixin="ItemModelBaseMixin" hidden="true" />
 
                     <Button parentKey="ShowGuide" inherits="MagicButtonTemplate" text="GUIDE">
                         <Size x="50" y="25" />

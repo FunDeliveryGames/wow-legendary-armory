@@ -45,6 +45,7 @@ function LegendaryArmory_ArmoryFrameMixin:SelectLegendary(data)
     if oldLegendary then
         if oldLegendary.config.itemCodeMain == data.config.itemCodeMain then
             -- Logger:Log("[ArmoryFrame] The legendary is already selected.")
+            self.LegendaryPreview:RefreshModels()
             return
         end
 

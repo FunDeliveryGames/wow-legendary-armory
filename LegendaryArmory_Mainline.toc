@@ -1,10 +1,10 @@
-## Interface: 120005
+## Interface: 120100, 120007
 ## Author: FunDeliveryGames
-## Version: v0.1
+## Version: v1.0
 
 ## IconTexture: interface/icons/inv_hammer_unique_sulfuras
 ## Title: Legendary Armory
-## Notes: A new home for the Legendary items in World of Warcraft!
+## Notes: A new home for all the Legendries in World of Warcraft!
 
 ## AddonCompartmentFuncOnEnter: LegendaryArmory_CompartmentOnEnter
 ## AddonCompartmentFuncOnLeave: LegendaryArmory_CompartmentOnLeave
@@ -17,7 +17,7 @@
 ## OptionalDeps: TomTom, MapPinEnhanced
 
 ## X-Category: Quests
-### X-Curse-Project-ID: 1218457
+## X-Curse-Project-ID: 1598889
 ### X-WoWI-ID: 26915
 ### X-Wago-ID: ZKxq4kGk
 ## X-Website: https://github.com/FunDeliveryGames/wow-legendary-armory

@@ -1,4 +1,4 @@
 # Change Log
 
-## [0.1.0] - 12 March 2025
+## [1.0.0] - 05 July 2026
 - Addon release.

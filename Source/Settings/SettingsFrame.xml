@@ -27,7 +27,7 @@
                 </Layers>
             </Frame>
 
-            <Frame parentKey="LocalizationSection" inherits="VerticalLayoutFrame">
+            <Frame parentKey="LocalizationSection" inherits="VerticalLayoutFrame" hidden="true">
                 <KeyValues>
                     <KeyValue key="maximumWidth" value="1000" type="number" />
                     <KeyValue key="expand" value="true" type="boolean" />
@@ -90,14 +90,14 @@
                                     <KeyValue key="fitTextWidthPadding" value="35" />
                                 </KeyValues>
                             </Button>
-                            <Button parentKey="Wago" inherits="MagicButtonTemplate">
+                            <Button parentKey="Wago" inherits="MagicButtonTemplate" hidden="true">
                                 <KeyValues>
                                     <KeyValue key="layoutIndex" value="2" type="number" />
                                     <KeyValue key="align" value="center" type="string" />
                                     <KeyValue key="fitTextWidthPadding" value="35" />
                                 </KeyValues>
                             </Button>
-                            <Button parentKey="WoWInt" inherits="MagicButtonTemplate">
+                            <Button parentKey="WoWInt" inherits="MagicButtonTemplate" hidden="true">
                                 <KeyValues>
                                     <KeyValue key="layoutIndex" value="3" type="number" />
                                     <KeyValue key="align" value="center" type="string" />

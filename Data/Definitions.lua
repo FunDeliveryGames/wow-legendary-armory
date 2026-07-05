@@ -51,19 +51,19 @@ Definitions.DependencyAddonName = {
 Definitions.Links = {
     CurseForge = {
         name = "CurseForge",
-        url = "https://www.curseforge.com/wow/addons/delve-companion"
+        url = "https://www.curseforge.com/wow/addons/legendary-armory"
     },
     Wago = {
         name = "Wago.io",
-        url = "https://addons.wago.io/addons/delve-companion"
+        url = "TBD"
     },
     WoWInt = {
         name = "WoW Interface",
-        url = "https://www.wowinterface.com/downloads/fileinfo.php?id=26915#info"
+        url = "TBD"
     },
     GitHub = {
         name = "GitHub",
-        url = "https://github.com/FunDeliveryGames/wow-legendary-armor"
+        url = "https://github.com/FunDeliveryGames/wow-legendary-armory"
     }
 }
 

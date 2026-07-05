@@ -17,12 +17,8 @@ local ITEM_CODE_OFF = 32838
 
 local ILLIDAN_ENCOUNTER_ID = 1590
 
-local CHECKMARK_ICON = "|A:common-icon-checkmark:15:15|a"
-local CROSS_ICON = "|A:common-icon-redx:15:15|a"
-
 --#endregion
 
---- Guide step: Complete a quest.
 ---@class (exact) GuideFrameAzzinoth : GuideFrameBase, GuideFrameAzzinothXml
 LegendaryArmory_GuideFrameAzzinothMixin = CreateFromMixins(LegendaryArmory_GuideFrameBaseMixin)
 
@@ -30,63 +26,70 @@ LegendaryArmory_GuideFrameAzzinothMixin = CreateFromMixins(LegendaryArmory_Guide
 function LegendaryArmory_GuideFrameAzzinothMixin:Init()
     -- Logger:Log("[GuideFrameAzzinoth] Init")
 
+    self:InitStage1()
+
+    self.stageFrames = {
+        self.Stage1
+    }
+
+    LegendaryArmory_GuideFrameBaseMixin.Init(self)
+end
+
+---@param self GuideFrameAzzinoth
+function LegendaryArmory_GuideFrameAzzinothMixin:InitStage1()
+    local stageFrame = self.Stage1
+
     do
-        local panel = self.BossPoster
+        ---@type CustomActionWidget
+        local widget = stageFrame.StageTarget.MainHand
+        local code = ITEM_CODE_MAIN
+        widget:SetFrameInfo(API.Definitions.CodeType.Item, code)
+
+        local item = Item:CreateFromItemID(code)
+        item:ContinueOnItemLoad(function()
+            local hasItem = C_Item.GetItemCount(code, true) > 0
+            local icon = hasItem and self:GetCheckmarkIcon() or self:GetRedCrossIcon()
+            local text = string.format("%s %s (%s)",
+                icon,
+                string.format(Lockit.UI_GUIDE_LOOT_ITEM, item:GetItemName()),
+                _G[item:GetInventoryTypeName()])
+            widget:SetLabelText(text)
+            widget:SetDesaturated(not hasItem)
+            widget:DisplayBorderForQuality(item:GetItemQualityColor())
+        end)
+    end
+
+    do
+        ---@type CustomActionWidget
+        local widget = stageFrame.StageTarget.OffHand
+        local code = ITEM_CODE_OFF
+        widget:SetFrameInfo(API.Definitions.CodeType.Item, code)
+
+        local item = Item:CreateFromItemID(code)
+        item:ContinueOnItemLoad(function()
+            local hasItem = C_Item.GetItemCount(code, true) > 0
+            local icon = hasItem and self:GetCheckmarkIcon() or self:GetRedCrossIcon()
+            local text = string.format("%s %s (%s)",
+                icon,
+                string.format(Lockit.UI_GUIDE_LOOT_ITEM, item:GetItemName()),
+                _G[item:GetInventoryTypeName()])
+            widget:SetLabelText(text)
+            widget:SetDesaturated(not hasItem)
+            widget:DisplayBorderForQuality(item:GetItemQualityColor())
+        end)
+    end
+
+    do
+        local panel = stageFrame.BossPoster
         panel.Header:SetText("WANTED")
         panel.Text:SetText(Lockit.UI_GUIDE_AZZINOTH_TITLE)
     end
 
     do
-        local panel = self.BossInfo
+        local panel = stageFrame.BossInfo
         panel.Location:SetText(Lockit.UI_GUIDE_AZZINOTH_LOCATION)
         panel.Instance:SetText(Lockit.UI_GUIDE_AZZINOTH_INSTANCE)
         panel.DropChance:SetText(Lockit.UI_GUIDE_AZZINOTH_DROP_CHANCE)
-    end
-
-    do
-        local panel = self.DropDetails
-        panel.Text:SetText(Lockit.UI_GUIDE_AZZINOTH_DROP_DETAILS)
-
-        ---@type ItemQualityColorData
-        local colorData = ColorManager.GetColorDataForItemQuality(Enum.ItemQuality.Legendary)
-
-        do
-            local code = ITEM_CODE_MAIN
-            panel.MainHand:SetFrameInfo(API.Definitions.CodeType.Item, code)
-            local item = Item:CreateFromItemID(code)
-            item:ContinueOnItemLoad(function()
-                local hasItem = C_Item.GetItemCount(code, true) > 0
-                local icon = hasItem and CHECKMARK_ICON or CROSS_ICON
-                local text = string.format("%s %s", icon, _G[item:GetInventoryTypeName()])
-                panel.MainHand:SetLabelText(text)
-                panel.MainHand:SetDesaturated(not hasItem)
-            end)
-
-            if colorData then
-                panel.MainHand.IconBorder:SetVertexColor(colorData.r, colorData.g, colorData.b)
-            else
-                panel.MainHand.IconBorder:Hide()
-            end
-        end
-
-        do
-            local code = ITEM_CODE_OFF
-            panel.OffHand:SetFrameInfo(API.Definitions.CodeType.Item, code)
-            local item = Item:CreateFromItemID(code)
-            item:ContinueOnItemLoad(function()
-                local hasItem = C_Item.GetItemCount(code, true) > 0
-                local icon = hasItem and CHECKMARK_ICON or CROSS_ICON
-                local text = string.format("%s %s", icon, _G[item:GetInventoryTypeName()])
-                panel.OffHand:SetLabelText(text)
-                panel.OffHand:SetDesaturated(not hasItem)
-            end)
-
-            if colorData then
-                panel.OffHand.IconBorder:SetVertexColor(colorData.r, colorData.g, colorData.b)
-            else
-                panel.OffHand.IconBorder:Hide()
-            end
-        end
     end
 end
 
@@ -97,9 +100,9 @@ function LegendaryArmory_GuideFrameAzzinothMixin:UpdateKillStatus()
     local killText = isKilled
         and Lockit.UI_GUIDE_WEEKLY_STATUS_KILLED
         or Lockit.UI_GUIDE_WEEKLY_STATUS_NOT_KILLED
-    self.BossInfo.KillStatus:SetText(killText)
+    self.Stage1.BossInfo.KillStatus:SetText(killText)
 
-    self.BossPoster.Art:SetDesaturated(isKilled)
+    self.Stage1.BossPoster.Art:SetDesaturated(isKilled)
 end
 
 ---@param self GuideFrameAzzinoth

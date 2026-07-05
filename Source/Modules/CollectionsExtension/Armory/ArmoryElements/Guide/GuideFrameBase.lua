@@ -52,6 +52,18 @@ function LegendaryArmory_GuideFrameBaseMixin:GetDisplayedStage()
     return self.displayedStage
 end
 
+---@param self GuideFrameBase
+function LegendaryArmory_GuideFrameBaseMixin:GetCheckmarkIcon(size)
+    local width, height = size or 15, size or 15
+    return string.format(Lockit.CHECKMARK_ICON, width, height)
+end
+
+---@param self GuideFrameBase
+function LegendaryArmory_GuideFrameBaseMixin:GetRedCrossIcon(size)
+    local width, height = size or 15, size or 15
+    return string.format(Lockit.CROSS_ICON, width, height)
+end
+
 --#region Xml annotations
 
 --- `LegendaryArmory_GuideFrameBaseTemplate`

@@ -122,13 +122,14 @@ Lockit.CONFIG_QUEST_77193_TITLE = "The Power of Temptation"
 
 Lockit.UI_GUIDE_WEEKLY_STATUS_KILLED = "|cnNORMAL_FONT_COLOR:This week:|r |A:common-icon-checkmark:15:15|a |cnDIM_GREEN_FONT_COLOR:Killed|r"
 Lockit.UI_GUIDE_WEEKLY_STATUS_NOT_KILLED = "|cnNORMAL_FONT_COLOR:This week:|r|A:QuestLegendary:15:15|a|cnWARNING_FONT_COLOR:NOT Killed|r"
+Lockit.UI_GUIDE_OBTAIN_ITEM = "Obtain %s"
+Lockit.UI_GUIDE_LOOT_ITEM = "Loot %s"
 
 -- Sulfuras
 Lockit.UI_GUIDE_SULFURAS_TITLE = "Ragnaros"
 Lockit.UI_GUIDE_SULFURAS_LOCATION = "|cnNORMAL_FONT_COLOR:Location:|r Burning Steppes / Searing Gorge (Eastern Kingdoms)"
 Lockit.UI_GUIDE_SULFURAS_INSTANCE = "|cnNORMAL_FONT_COLOR:Raid:|r Molten Core"
 Lockit.UI_GUIDE_SULFURAS_EYE_DROP_CHANCE = "|cnNORMAL_FONT_COLOR:Drop chance:|r approx. 4%"
-Lockit.UI_GUIDE_SULFURAS_HAMMER_OBTAIN_ITEM = "Obtain %s"
 Lockit.UI_GUIDE_SULFURAS_HAMMER_CRAFT_TITLE = "Craft Summary"
 Lockit.UI_GUIDE_SULFURAS_HAMMER_CRAFT_INFO = "To get the recipe, +1 |cnIQ4:%s|r is required (|cnNORMAL_FONT_COLOR:%d in total|r).\n|cnNORMAL_FONT_COLOR:Note:|r The hammer is tradeable so any Blacksmith with the recipe learned can craft it."
 Lockit.UI_GUIDE_SULFURAS_HAMMER_CRAFT_NOTE = " * The counters include reagents in |cnNORMAL_FONT_COLOR:Bags|r, |cnNORMAL_FONT_COLOR:Bank|r, and |cnNORMAL_FONT_COLOR:Warband Bank|r."
@@ -141,8 +142,7 @@ Lockit.UI_GUIDE_SULFURAS_FINISH_EQUIP_ITEM = "Equip the legendary to earn the Fe
 Lockit.UI_GUIDE_AZZINOTH_TITLE = "Illidan\nStormrage"
 Lockit.UI_GUIDE_AZZINOTH_LOCATION = "|cnNORMAL_FONT_COLOR:Location:|r Shadowmoon Valley (Outland)"
 Lockit.UI_GUIDE_AZZINOTH_INSTANCE = "|cnNORMAL_FONT_COLOR:Raid:|r Black Temple"
-Lockit.UI_GUIDE_AZZINOTH_DROP_CHANCE = "|cnNORMAL_FONT_COLOR:Drop chance:|r approx. 5%"
-Lockit.UI_GUIDE_AZZINOTH_DROP_DETAILS = "2 pieces set. Independent drop."
+Lockit.UI_GUIDE_AZZINOTH_DROP_CHANCE = "|cnNORMAL_FONT_COLOR:Drop chance:|r approx. 5% (each drops separately)"
 
 -- Thoridal
 Lockit.UI_GUIDE_THORIDAL_TITLE = "Kil'jaeden\nThe Deceiver"
@@ -196,6 +196,8 @@ Lockit.UI_SETTINGS_ADDON_LINK_POPUP_TEXT = "|cnGREEN_FONT_COLOR:Ctrl + C|r to co
 -- Shared
 
 Lockit.UI_ADDON_NAME = "Legendary Armory"
+Lockit.CHECKMARK_ICON = "|A:common-icon-checkmark:%d:%d|a"
+Lockit.CROSS_ICON = "|A:common-icon-redx:%d:%d|a"
 
 -- Debug
 

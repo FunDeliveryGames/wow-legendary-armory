@@ -39,19 +39,40 @@ function LegendaryArmory_PreviewFrameMixin:OnLoad()
     do
         local switcher = self.GuidePanel.StageSwitcher
 
-        switcher.Backward:SetScript("OnClick", function()
+        local function PreviousStage()
             local currentGuide = self.GuideFrames[self.shownGuideID]
             local displayed = currentGuide:GetDisplayedStage()
             local new = displayed - 1
+
+            if new < 1 then
+                return
+            end
+
             currentGuide:DisplayStage(new)
             self:RefreshSwitcher(new)
-        end)
-        switcher.Forward:SetScript("OnClick", function()
+        end
+        switcher.Backward:SetScript("OnClick", PreviousStage)
+
+        local function NextStage()
             local currentGuide = self.GuideFrames[self.shownGuideID]
             local displayed = currentGuide:GetDisplayedStage()
             local new = displayed + 1
+
+            if new > currentGuide:GetStagesCount() then
+                return
+            end
+
             currentGuide:DisplayStage(new)
             self:RefreshSwitcher(new)
+        end
+        switcher.Forward:SetScript("OnClick", NextStage)
+
+        switcher:SetScript("OnMouseWheel", function(switcher, delta)
+            if delta == -1 then
+                NextStage()
+            elseif delta == 1 then
+                PreviousStage()
+            end
         end)
     end
 

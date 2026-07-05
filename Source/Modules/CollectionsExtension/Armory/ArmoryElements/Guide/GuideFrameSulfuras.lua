@@ -43,12 +43,8 @@ local REQUIRED_LAVA = 10
 local ITEM_CODE_FIERY = 17010
 local REQUIRED_FIERY = 10
 
-local CHECKMARK_ICON = "|A:common-icon-checkmark:15:15|a"
-local CROSS_ICON = "|A:common-icon-redx:15:15|a"
-
 --#endregion
 
---- Guide step: Complete a quest.
 ---@class (exact) GuideFrameSulfuras : GuideFrameBase, GuideFrameSulfurasXml
 LegendaryArmory_GuideFrameSulfurasMixin = CreateFromMixins(LegendaryArmory_GuideFrameBaseMixin)
 
@@ -90,7 +86,7 @@ function LegendaryArmory_GuideFrameSulfurasMixin:InitStage1()
         item:ContinueOnItemLoad(function()
             local current, required = C_Item.GetItemCount(code, true), REQUIRED_EYE
             local collected = current >= required
-            local icon = collected and CHECKMARK_ICON or CROSS_ICON
+            local icon = collected and self:GetCheckmarkIcon() or self:GetRedCrossIcon()
             local text = string.format("%s %s",
                 icon,
                 string.format(Lockit.UI_ARMORY_PREVIEW_GUIDE_LOOT_TITLE, item:GetItemName(), current, required)
@@ -129,10 +125,10 @@ function LegendaryArmory_GuideFrameSulfurasMixin:InitStage2()
         item:ContinueOnItemLoad(function()
             local current = C_Item.GetItemCount(code, true, false, true, true)
             local collected = current > 0
-            local icon = collected and CHECKMARK_ICON or CROSS_ICON
+            local icon = collected and self:GetCheckmarkIcon() or self:GetRedCrossIcon()
             local text = string.format("%s %s",
                 icon,
-                string.format(Lockit.UI_GUIDE_SULFURAS_HAMMER_OBTAIN_ITEM, item:GetItemName()))
+                string.format(Lockit.UI_GUIDE_OBTAIN_ITEM, item:GetItemName()))
             widget:SetLabelText(text)
             widget:SetDesaturated(not collected)
             widget:DisplayBorderForQuality(item:GetItemQualityColor())

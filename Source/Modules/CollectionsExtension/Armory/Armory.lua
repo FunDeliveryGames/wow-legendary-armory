@@ -59,10 +59,12 @@ function Armory:OverrideFactionQuests()
         -- Dragonwrath
         do
             local guide = Config.LEGENDARIES[7].guideSteps
-            guide[1].questID = 29452
-            guide[2].questID = 29129
-            guide[#guide - 1].questID = 29308
-            guide[#guide].questID = 29309
+            if guide then
+                guide[1].questID = 29452
+                guide[2].questID = 29129
+                guide[#guide - 1].questID = 29308
+                guide[#guide].questID = 29309
+            end
         end
     end
 end

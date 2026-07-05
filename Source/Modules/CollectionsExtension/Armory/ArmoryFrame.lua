@@ -37,14 +37,14 @@ end
 ---@param self ArmoryFrame
 ---@param data LegendaryData
 function LegendaryArmory_ArmoryFrameMixin:SelectLegendary(data)
-    -- Logger:Log("[ArmoryFrame] Select: %d", data.config.itemCodeMain)
+    Logger:Log("[ArmoryFrame] Select: %d", data.config.itemCodeMain)
 
     ---@type LegendaryData
     local oldLegendary = self.selectedLegendary or nil
 
     if oldLegendary then
         if oldLegendary.config.itemCodeMain == data.config.itemCodeMain then
-            -- Logger:Log("[ArmoryFrame] The legendary is already selected.")
+            Logger:Log("[ArmoryFrame] The legendary is already selected.")
             self.LegendaryPreview:RefreshModels()
             return
         end
@@ -108,7 +108,7 @@ end
 
 ---@param self ArmoryFrame
 function LegendaryArmory_ArmoryFrameMixin:OnShow()
-    -- Logger:Log("[ArmoryFrame] OnShow start")
+    Logger:Log("[ArmoryFrame] OnShow start")
 
     self:Refresh()
 end

@@ -54,6 +54,7 @@ Config.DEFAULT_CHARACTER_DATA = {
 ---@field achievement number
 ---@field guideFrame string?
 ---@field guideSteps GuideStepConfig[]?
+-- ---@field classes string[] Add classes https://warcraft.wiki.gg/wiki/ClassID
 
 ---@type LegendaryConfig[]
 Config.LEGENDARIES = {
@@ -146,7 +147,7 @@ Config.LEGENDARIES = {
             posX = -20,
             posY = 60,
             viewportScale = 6.5,
-            zoom = 0.7,
+            zoom = 0.5,
             customRotation = {
                 x = 0,
                 y = 0,
@@ -161,7 +162,7 @@ Config.LEGENDARIES = {
             posX = 20,
             posY = 60,
             viewportScale = 6.5,
-            zoom = 0.7,
+            zoom = 0.5,
             customRotation = {
                 x = 0,
                 y = 0,
